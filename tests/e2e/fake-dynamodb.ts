@@ -26,6 +26,14 @@ function getItem({ Key }: { Key: Item }) {
 	return item ? { Item: item } : {};
 }
 
+function batchGetItem({ RequestItems }: { RequestItems: Record<string, { Keys: Item[] }> }) {
+	const found = Object.entries(RequestItems).map(([table, { Keys }]) => [
+		table,
+		Keys.flatMap((Key) => getItem({ Key }).Item ?? [])
+	]);
+	return { Responses: Object.fromEntries(found) };
+}
+
 function query(request: {
 	IndexName: string;
 	ExpressionAttributeValues: Record<string, Value>;
@@ -38,6 +46,18 @@ function query(request: {
 
 	const [partitionKey, sortKey] = index;
 	const values = request.ExpressionAttributeValues;
+
+	// Looking up one word without its accents
+	if (values[':ascii']) {
+		const Items = items.filter(
+			(i) =>
+				i[partitionKey]?.S === values[':prefix'].S &&
+				i[sortKey]?.S === values[':ascii'].S &&
+				i.lang.S === values[':lang'].S
+		);
+		return { Items, Count: Items.length };
+	}
+
 	const matches = items
 		.filter((i) => i[partitionKey]?.S === values[':prefix3'].S)
 		.filter((i) => i[sortKey]?.S?.startsWith(values[':fullPrefix'].S ?? ''))
@@ -70,6 +90,7 @@ createServer(async (request, response) => {
 	try {
 		const operation = String(request.headers['x-amz-target']).split('.')[1];
 		if (operation === 'GetItem') return send(200, getItem(JSON.parse(body)));
+		if (operation === 'BatchGetItem') return send(200, batchGetItem(JSON.parse(body)));
 		if (operation === 'Query') return send(200, query(JSON.parse(body)));
 		throw new RequestError(`Not supported by the fake: ${operation}`);
 	} catch (error) {

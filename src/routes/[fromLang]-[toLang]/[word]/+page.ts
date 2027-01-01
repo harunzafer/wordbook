@@ -1,14 +1,15 @@
 import type { PageLoad } from './$types';
 import { browser } from '$app/environment';
-import { error } from '@sveltejs/kit';
+import { error, redirect } from '@sveltejs/kit';
 import type { Language } from '$lib/types/language';
 import { ALL_LANGUAGES } from '$lib/types/language';
 import type { LookupResponse } from '$lib/types';
 import { Cache } from '$lib/utils/cache';
 
-const lookups = new Cache<LookupResponse>();
+/** Words that are not in the dictionary are saved as null */
+const lookups = new Cache<LookupResponse | null>();
 
-export const load: PageLoad = async ({ params, fetch }) => {
+export const load: PageLoad = async ({ params, fetch, url }) => {
 	const { fromLang, toLang, word } = params;
 
 	// Validate both languages are supported
@@ -32,53 +33,50 @@ export const load: PageLoad = async ({ params, fetch }) => {
 	// Keep the casing: the lookup API needs it for German nouns and proper names
 	const normalizedWord = word.trim();
 
-	const cacheKey = `${fromLang}-${toLang}/${normalizedWord}`;
-	const cached = lookups.get(cacheKey);
-	if (cached) {
-		return {
-			word: cached.word,
-			notFound: false,
-			fromLang: fromLang as Language,
-			toLang: toLang as Language,
-			translations: cached
-		};
-	}
+	/** Returns null if the word is not in the dictionary, and undefined if the lookup failed */
+	async function lookup(from: string, to: string): Promise<LookupResponse | null | undefined> {
+		const cacheKey = `${from}-${to}/${normalizedWord}`;
+		const cached = lookups.get(cacheKey);
+		if (cached !== undefined) return cached;
 
-	// Fetch translations in the specified direction (fromLang -> toLang)
-	try {
-		const response = await fetch('/api/lookup', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				word: normalizedWord,
-				from_lang: fromLang,
-				to_lang: toLang
-			})
-		});
+		try {
+			const response = await fetch('/api/lookup', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ word: normalizedWord, from_lang: from, to_lang: to })
+			});
+			if (!response.ok && response.status !== 404) throw new Error(`Status ${response.status}`);
 
-		let translations: LookupResponse | null = null;
-		if (response.ok) {
-			translations = await response.json();
+			const result: LookupResponse | null = response.ok ? await response.json() : null;
 			// This also runs on the server, where a cache would be shared by all visitors
-			if (browser && translations) lookups.set(cacheKey, translations);
+			if (browser) lookups.set(cacheKey, result);
+			return result;
+		} catch (err) {
+			console.error('Error fetching translations:', err);
+			return undefined;
 		}
-
-		return {
-			// Prefer the dictionary's own spelling ("book" for /en-fr/Book)
-			word: translations?.word ?? normalizedWord,
-			notFound: response.status === 404,
-			fromLang: fromLang as Language,
-			toLang: toLang as Language,
-			translations
-		};
-	} catch (err) {
-		console.error('Error fetching translations:', err);
-		return {
-			word: normalizedWord,
-			notFound: false,
-			fromLang: fromLang as Language,
-			toLang: toLang as Language,
-			translations: null
-		};
 	}
+
+	// The search box doesn't know the language of a typed word and assumes English, so always
+	// check the other language of the pair too
+	const [translations, reverse] = await Promise.all([
+		lookup(fromLang, toLang),
+		fromLang === toLang ? null : lookup(toLang, fromLang)
+	]);
+
+	if (translations === null && reverse) {
+		const sitePrefix = url.pathname.split(`/${fromLang}-${toLang}/`)[0];
+		redirect(307, `${sitePrefix}/${toLang}-${fromLang}/${encodeURIComponent(reverse.word)}`);
+	}
+
+	return {
+		// Prefer the dictionary's own spelling ("book" for /en-fr/Book)
+		word: translations?.word ?? normalizedWord,
+		notFound: translations === null,
+		fromLang: fromLang as Language,
+		toLang: toLang as Language,
+		translations: translations ?? null,
+		/** The same spelling in the other language, like English and French "pain" */
+		reverse: reverse ?? null
+	};
 };

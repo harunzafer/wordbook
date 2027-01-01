@@ -304,6 +304,112 @@
 		"word": { "S": "booth" }
 	},
 	{
+		"frequency": { "N": "4.53" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"sample_sentence": { "S": "I baked a loaf of bread for dinner." },
+						"translations_pt": { "L": [{ "S": "pão" }] },
+						"description": { "S": "A staple food made from flour, water, and yeast" },
+						"translations_de": { "L": [{ "S": "Brot" }] },
+						"type": { "S": "noun" },
+						"translations_it": { "L": [{ "S": "pane" }] },
+						"translations_fr": { "L": [{ "S": "pain" }] },
+						"translations_pl": { "L": [{ "S": "chleb" }] },
+						"translations_es": { "L": [{ "S": "pan" }] },
+						"translations_tr": { "L": [{ "S": "ekmek" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "Winning the lottery is like winning the bread." },
+						"translations_pt": { "L": [{ "S": "ganha-pão" }] },
+						"description": { "S": "Money or food that provides a livelihood" },
+						"translations_de": { "L": [{ "S": "Lebensunterhalt" }] },
+						"type": { "S": "noun" },
+						"translations_it": { "L": [{ "S": "Pane" }] },
+						"translations_fr": { "L": [{ "S": "gagne-pain" }] },
+						"translations_pl": { "L": [{ "S": "chleb" }] },
+						"translations_es": { "L": [{ "S": "sustento" }] },
+						"translations_tr": { "L": [{ "S": "geçim" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "The chicken is breaded and deep-fried." },
+						"translations_pt": { "L": [{ "S": "empanar" }] },
+						"description": { "S": "To coat with breadcrumbs or a similar mixture" },
+						"translations_de": { "L": [{ "S": "panieren" }] },
+						"type": { "S": "verb" },
+						"translations_it": { "L": [{ "S": "impanare" }] },
+						"translations_fr": { "L": [{ "S": "paner" }] },
+						"translations_pl": { "L": [{ "S": "obtoczyć w bułce" }] },
+						"translations_es": { "L": [{ "S": "empanar" }] },
+						"translations_tr": { "L": [{ "S": "galeta gibi malzemelerle kaplamak" }] }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "bre" },
+		"word": { "S": "bread" }
+	},
+	{
+		"frequency": { "N": "4.66" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"sample_sentence": { "S": "I love eating chocolate cake." },
+						"translations_pt": { "L": [{ "S": "bolo" }] },
+						"description": {
+							"S": "A sweet baked dessert typically made of flour, sugar, and eggs"
+						},
+						"translations_de": { "L": [{ "S": "Kuchen" }] },
+						"type": { "S": "noun" },
+						"translations_it": { "L": [{ "S": "torta" }] },
+						"translations_fr": { "L": [{ "S": "gâteau" }] },
+						"translations_pl": { "L": [{ "S": "ciasto" }] },
+						"translations_es": { "L": [{ "S": "pastel" }] },
+						"translations_tr": { "L": [{ "S": "kek" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "A cake of snow had formed on the windshield of the car." },
+						"translations_pt": { "L": [{ "S": "bolo" }] },
+						"description": { "S": "A shaped mass of a substance or material" },
+						"translations_de": { "L": [{ "S": "Kuchen" }] },
+						"type": { "S": "noun" },
+						"translations_it": { "L": [{ "S": "blocco" }, { "S": "torta" }] },
+						"translations_fr": { "L": [{ "S": "gâteau" }, { "S": "pain" }] },
+						"translations_pl": { "L": [{ "S": "placka" }, { "S": "kostka" }] },
+						"translations_es": { "L": [{ "S": "bloque" }, { "S": "pastel" }] },
+						"translations_tr": { "L": [{ "S": "kısmi" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "Mud had caked on his boots." },
+						"translations_pt": { "L": [{ "S": "cobrir com uma crosta" }] },
+						"description": { "S": "To form or harden into a mass" },
+						"translations_de": { "L": [{ "S": "verkrusten" }] },
+						"type": { "S": "verb" },
+						"translations_it": { "L": [{ "S": "sporcarsi di fango" }] },
+						"translations_fr": { "L": [{ "S": "garnir" }, { "S": "recouvrir" }] },
+						"translations_pl": { "L": [{ "S": "kryształkować" }, { "S": "skorupa" }] },
+						"translations_es": { "L": [{ "S": "cubrir de barro" }] },
+						"translations_tr": { "L": [{ "S": "kaplamak" }, { "S": "çamurla örtmek" }] }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "cak" },
+		"word": { "S": "cake" }
+	},
+	{
 		"frequency": { "N": "5.92" },
 		"lang": { "S": "en" },
 		"meanings": {
@@ -342,6 +448,126 @@
 		},
 		"prefix": { "S": "day" },
 		"word": { "S": "day" }
+	},
+	{
+		"frequency": { "N": "3.52" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"sample_sentence": { "S": "I bought a loaf of bread at the store." },
+						"translations_pt": { "L": [{ "S": "pão de forma" }] },
+						"description": {
+							"S": "A quantity of bread baked in one piece and usually sliced for consumption"
+						},
+						"translations_de": { "L": [{ "S": "Laib" }] },
+						"type": { "S": "noun" },
+						"translations_it": { "L": [{ "S": "pan loaf" }] },
+						"translations_fr": { "L": [{ "S": "pain" }] },
+						"translations_pl": { "L": [{ "S": "bochenek" }] },
+						"translations_es": { "L": [{ "S": "pan de molde" }] },
+						"translations_tr": { "L": [{ "S": "ekmek dilimi" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "She baked a loaf of meatloaf for dinner." },
+						"translations_pt": { "L": [{ "S": "pão de forma" }] },
+						"description": { "S": "A quantity of food shaped like a bread loaf" },
+						"translations_de": { "L": [{ "S": "Laib" }] },
+						"type": { "S": "noun" },
+						"translations_it": { "L": [{ "S": "pagnotto" }] },
+						"translations_fr": { "L": [{ "S": "pain" }] },
+						"translations_pl": { "L": [{ "S": "bochenek" }] },
+						"translations_es": { "L": [{ "S": "barra" }] },
+						"translations_tr": { "L": [{ "S": "ekmek" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "I'm going to loaf around the house all day today." },
+						"translations_pt": { "L": [{ "S": "descansar" }] },
+						"description": { "S": "To laze around in a relaxed and idle manner" },
+						"translations_de": { "L": [{ "S": "faulenzen" }] },
+						"type": { "S": "verb" },
+						"translations_it": { "L": [{ "S": "ottenersi il pane senza sudore" }] },
+						"translations_fr": { "L": [{ "S": "traînasser" }] },
+						"translations_pl": { "L": [{ "S": "leniuchować" }] },
+						"translations_es": { "L": [{ "S": "vaguear" }] },
+						"translations_tr": { "L": [{ "S": "boşta takılmak" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "Don't loaf around on the job or you'll get fired!" },
+						"translations_pt": { "L": [{ "S": "perder tempo" }] },
+						"description": { "S": "To spend time idly or in a lazy manner" },
+						"translations_de": { "L": [{ "S": "dummes Zeug machen" }] },
+						"type": { "S": "verb" },
+						"translations_it": { "L": [{ "S": "perdere tempo" }] },
+						"translations_fr": { "L": [{ "S": "fainéanter" }] },
+						"translations_pl": { "L": [{ "S": "biegać bez celu" }] },
+						"translations_es": { "L": [{ "S": "holgazanear" }] },
+						"translations_tr": { "L": [{ "S": "tembellik yapmak" }] }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "loa" },
+		"word": { "S": "loaf" }
+	},
+	{
+		"frequency": { "N": "5.02" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"sample_sentence": { "S": "I can't sleep because of the pain in my back." },
+						"translations_pt": { "L": [{ "S": "dor" }] },
+						"description": { "S": "Physical discomfort or suffering caused by illness or injury" },
+						"translations_de": { "L": [{ "S": "Schmerz" }] },
+						"type": { "S": "noun" },
+						"translations_it": { "L": [{ "S": "dolore" }] },
+						"translations_fr": { "L": [{ "S": "douleur" }] },
+						"translations_pl": { "L": [{ "S": "ból" }] },
+						"translations_es": { "L": [{ "S": "dolor" }] },
+						"translations_tr": { "L": [{ "S": "acı" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "The pain of losing a loved one can be unbearable." },
+						"translations_pt": { "L": [{ "S": "dor" }] },
+						"description": { "S": "Mental or emotional suffering or distress" },
+						"translations_de": { "L": [{ "S": "Schmerz" }] },
+						"type": { "S": "noun" },
+						"translations_it": { "L": [{ "S": "sofferenza" }] },
+						"translations_fr": { "L": [{ "S": "douleur" }] },
+						"translations_pl": { "L": [{ "S": "ból" }] },
+						"translations_es": { "L": [{ "S": "pena" }, { "S": "dolor" }] },
+						"translations_tr": { "L": [{ "S": "acı" }] }
+					}
+				},
+				{
+					"M": {
+						"sample_sentence": { "S": "My broken arm is still paining me." },
+						"translations_pt": { "L": [{ "S": "doer" }] },
+						"description": { "S": "To cause physical or emotional discomfort or suffering" },
+						"translations_de": { "L": [{ "S": "schmerzen" }] },
+						"type": { "S": "verb" },
+						"translations_it": { "L": [{ "S": "dolorare" }] },
+						"translations_fr": { "L": [{ "S": "faire mal" }] },
+						"translations_pl": { "L": [{ "S": "boleć" }] },
+						"translations_es": { "L": [{ "S": "doler" }, { "S": "causar dolor" }] },
+						"translations_tr": { "L": [{ "S": "acıtmak" }] }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "pai" },
+		"word": { "S": "pain" }
 	},
 	{
 		"frequency": { "N": "1.39" },
@@ -582,6 +808,52 @@
 			]
 		},
 		"word": { "S": "livre" }
+	},
+	{
+		"ascii": { "S": "pain" },
+		"asciiPrefix": { "S": "pai" },
+		"frequency": { "N": "4.6" },
+		"lang": { "S": "fr" },
+		"prefix": { "S": "pai" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "A staple food made from flour, water, and yeast" },
+						"type": { "S": "noun" },
+						"word": { "S": "bread" },
+						"example": { "S": "I baked a loaf of bread for dinner." }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "A shaped mass of a substance or material" },
+						"type": { "S": "noun" },
+						"word": { "S": "cake" },
+						"example": { "S": "A cake of snow had formed on the windshield of the car." }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "A quantity of bread baked in one piece and usually sliced for consumption"
+						},
+						"type": { "S": "noun" },
+						"word": { "S": "loaf" },
+						"example": { "S": "I bought a loaf of bread at the store." }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "A quantity of food shaped like a bread loaf" },
+						"type": { "S": "noun" },
+						"word": { "S": "loaf" },
+						"example": { "S": "She baked a loaf of meatloaf for dinner." }
+					}
+				}
+			]
+		},
+		"word": { "S": "pain" }
 	},
 	{
 		"ascii": { "S": "ecole" },

@@ -120,5 +120,6 @@ test('remembers words', async ({ page, open, search }) => {
 	await expect(table).toContainText('livre');
 	await page.goForward();
 	await expect(table).toContainText('école');
-	expect(requests.count).toBe(1);
+	// One for each language of the pair
+	expect(requests.count).toBe(2);
 });

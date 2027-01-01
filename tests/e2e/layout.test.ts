@@ -67,3 +67,24 @@ test.describe('on a small phone', () => {
 		await expectOnScreen(page, page.getByRole('button', { name: 'Türkçe' }));
 	});
 });
+
+test('every language has a flag', async ({ page, open }) => {
+	await savePreferences(page, { language: 'fr' });
+	await open('/');
+	const flags = await page.locator('.fi').evaluateAll((elements) =>
+		elements.map((element) => ({
+			flag: element.className,
+			url: getComputedStyle(element).backgroundImage.match(/^url\("(.+)"\)$/)?.[1]
+		}))
+	);
+
+	// Both current choices are on screen, and not just an image on an element without height
+	await expect(page.locator('.fi:visible')).toHaveCount(2);
+
+	// The current choice of both menus, and their 8 website and 7 translation languages
+	expect(flags).toHaveLength(17);
+	for (const { flag, url } of flags) {
+		expect(url, `image of ${flag}`).toBeDefined();
+		if (url?.startsWith('http')) expect((await page.request.get(url)).status(), flag).toBe(200);
+	}
+});

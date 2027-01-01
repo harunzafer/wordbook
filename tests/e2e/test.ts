@@ -4,11 +4,14 @@
  * To keep tests reliable:
  * - open pages with `open()`, which waits until the page responds to input
  * - wait for a result with `await expect(...)`, never for an amount of time
+ * - to see a loading state, keep the answer back with `hold()` instead of making it slow
  */
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 interface Fixtures {
 	open: (path: string) => Promise<void>;
+	/** Keep back the answers of an API until the returned function is called */
+	hold: (path: string) => Promise<() => void>;
 	search: Locator;
 	options: Locator;
 }
@@ -42,6 +45,18 @@ export const test = base.extend<Fixtures>({
 				content:
 					'*, *::before, *::after { transition: none !important; animation: none !important; }'
 			});
+		});
+	},
+
+	hold: async ({ page }, use) => {
+		await use(async (path) => {
+			let release = () => {};
+			const released = new Promise<void>((resolve) => (release = resolve));
+			await page.route(path, async (route) => {
+				await released;
+				await route.fallback();
+			});
+			return release;
 		});
 	},
 

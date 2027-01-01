@@ -36,6 +36,7 @@
 	"aria_translation_language": "Çeviri dili: {language}",
 	"aria_suggestions": "Öneriler",
 	"aria_close_tooltip": "İpucunu kapat",
+	"loading": "Yükleniyor…",
 	"no_translations_found": "Çeviri bulunamadı",
 	"lang_en": "İngilizce",
 	"lang_fr": "Fransızca",

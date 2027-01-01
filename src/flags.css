@@ -1,0 +1,42 @@
+/*
+ * Only the flags we use. The full flag-icons stylesheet embeds every country's flag, which
+ * made the CSS of each page 400 KB bigger. Add a line here when adding a language.
+ */
+.fi {
+	position: relative;
+	display: inline-block;
+	width: 1.333333em;
+	line-height: 1em;
+	background-size: contain;
+	background-position: 50%;
+	background-repeat: no-repeat;
+}
+.fi::before {
+	/* A normal space would collapse, leaving the flag without height */
+	content: '\00a0';
+}
+
+.fi-gb {
+	background-image: url('../node_modules/flag-icons/flags/4x3/gb.svg');
+}
+.fi-fr {
+	background-image: url('../node_modules/flag-icons/flags/4x3/fr.svg');
+}
+.fi-de {
+	background-image: url('../node_modules/flag-icons/flags/4x3/de.svg');
+}
+.fi-it {
+	background-image: url('../node_modules/flag-icons/flags/4x3/it.svg');
+}
+.fi-pl {
+	background-image: url('../node_modules/flag-icons/flags/4x3/pl.svg');
+}
+.fi-pt {
+	background-image: url('../node_modules/flag-icons/flags/4x3/pt.svg');
+}
+.fi-es {
+	background-image: url('../node_modules/flag-icons/flags/4x3/es.svg');
+}
+.fi-tr {
+	background-image: url('../node_modules/flag-icons/flags/4x3/tr.svg');
+}

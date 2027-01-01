@@ -54,6 +54,19 @@ for (const theme of ['light', 'dark']) {
 			await expectAccessible(page, 'the suggestion list');
 		});
 
+		test('the loading state is accessible', async ({ page, open, search, hold }) => {
+			await savePreferences(page, { theme, language: 'fr' });
+			await open('/en-fr/book');
+			const release = await hold('/api/lookup');
+			await search.fill('school');
+			await search.press('Enter');
+			await expect(page.getByTestId('translation-skeleton')).toBeVisible();
+			await expect(page.getByRole('progressbar', { name: 'Loading…' })).toBeVisible();
+			await expectAccessible(page, 'the loading state');
+			release();
+			await expect(page.getByRole('table')).toContainText('école');
+		});
+
 		test('the special characters are accessible', async ({ page, open }) => {
 			await savePreferences(page, { theme, language: 'fr' });
 			await open('/');

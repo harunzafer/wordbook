@@ -1,12 +1,17 @@
 <script lang="ts">
 	import Seo from '$lib/components/Seo.svelte';
 	import SearchBox from '$lib/components/SearchBox.svelte';
+	import TranslationSkeleton from '$lib/components/TranslationSkeleton.svelte';
 	import TranslationTable from '$lib/components/TranslationTable.svelte';
+	import { navigating, page } from '$app/state';
+	import { delayed } from '$lib/utils/delayed.svelte';
 	import type { PageData } from './$types';
 	import { getLanguageName } from '$lib/utils/language-names';
 	import * as m from '$lib/paraglide/messages.js';
 
 	let { data }: { data: PageData } = $props();
+
+	const showSkeleton = delayed(() => navigating.to?.route.id === page.route.id);
 
 	const languagePair = $derived(
 		`${getLanguageName(data.fromLang)} → ${getLanguageName(data.toLang)}`
@@ -35,10 +40,14 @@
 
 	<!-- Translation Results -->
 	<div class="mt-8">
-		<TranslationTable
-			translations={data.translations}
-			fromLang={data.fromLang}
-			toLang={data.toLang}
-		/>
+		{#if showSkeleton.current}
+			<TranslationSkeleton />
+		{:else}
+			<TranslationTable
+				translations={data.translations}
+				fromLang={data.fromLang}
+				toLang={data.toLang}
+			/>
+		{/if}
 	</div>
 </div>

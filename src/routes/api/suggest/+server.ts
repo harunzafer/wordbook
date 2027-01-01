@@ -2,30 +2,9 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { dynamoDbClient, WORDBOOK_TABLE_NAME } from '$lib/server/db/dynamodb';
-import { capitalize } from '$lib/utils/text';
+import { planQueries, rankSuggestions } from '$lib/server/suggest';
+import type { RankedSuggestion, SuggestQuery } from '$lib/server/suggest';
 import type { SuggestRequest, SuggestResponse, Suggestion, Language } from '$lib/types';
-
-/** The autocomplete list shows this many */
-const MAX_SUGGESTIONS = 10;
-
-interface SuggestIndex {
-	name: string;
-	partitionKey: string;
-	sortKey: string;
-}
-
-const PREFIX_INDEX: SuggestIndex = {
-	name: 'prefixIndex',
-	partitionKey: 'prefix',
-	sortKey: 'word'
-};
-
-/** Same as PREFIX_INDEX, but with accents stripped. Only non-English words are in it. */
-const ASCII_PREFIX_INDEX: SuggestIndex = {
-	name: 'asciiPrefixIndex',
-	partitionKey: 'asciiPrefix',
-	sortKey: 'ascii'
-};
 
 /**
  * Validates if a value is a non-empty string
@@ -54,11 +33,6 @@ function isValidRequest(data: unknown): data is SuggestRequest {
 	return true;
 }
 
-/** A suggestion with its Zipf frequency score, which is only used for sorting */
-interface RankedSuggestion extends Suggestion {
-	frequency: number;
-}
-
 /**
  * Transform DynamoDB item to a suggestion
  * Removes unnecessary fields like translations, meanings, prefix
@@ -69,28 +43,8 @@ function transformSuggestion(item: Record<string, unknown>): RankedSuggestion {
 		lang: item.lang as Language,
 		// Only non-English words have an accent-stripped form
 		...(item.ascii ? { ascii: item.ascii as string } : {}),
-		// Words without a frequency are rare words or phrases, so they go last
 		frequency: typeof item.frequency === 'number' ? item.frequency : -1
 	};
-}
-
-/**
- * Sort exact matches first, then the most common words, then alphabetically
- * Accents and case are ignored
- */
-function rankSuggestions(items: RankedSuggestion[], prefix: string): RankedSuggestion[] {
-	const foldedKey = (item: Suggestion) => (item.ascii ?? item.word).toLowerCase();
-	const isExact = (item: Suggestion) =>
-		foldedKey(item) === prefix || item.word.toLowerCase() === prefix;
-
-	return items.sort((a, b) => {
-		const exact = Number(isExact(b)) - Number(isExact(a));
-		if (exact !== 0) return exact;
-		if (a.frequency !== b.frequency) return b.frequency - a.frequency;
-
-		const [keyA, keyB] = [foldedKey(a), foldedKey(b)];
-		return keyA < keyB ? -1 : keyA > keyB ? 1 : 0;
-	});
 }
 
 /**
@@ -101,8 +55,7 @@ function rankSuggestions(items: RankedSuggestion[], prefix: string): RankedSugge
  * original casing and begins_with is case-sensitive, so `sortPrefix` must match that casing.
  */
 async function getSuggestionsFromIndex(
-	index: SuggestIndex,
-	sortPrefix: string,
+	{ index, sortPrefix }: SuggestQuery,
 	lang: Language
 ): Promise<RankedSuggestion[]> {
 	const suggestions: RankedSuggestion[] = [];
@@ -144,57 +97,27 @@ async function getSuggestionsFromIndex(
 }
 
 /**
- * Get the best suggestions, deduplicated and ranked
+ * Get the best suggestions for a prefix, in English and the user's language
  */
 async function getSuggestions(prefix: string, lang: Language): Promise<Suggestion[]> {
-	const prefixLower = prefix.toLowerCase();
-	// The accent-stripped index can only match input that has no accents itself
-	const isAscii = /^[\x20-\x7e]+$/.test(prefixLower);
+	const { required, optional } = planQueries(prefix, lang);
 
-	const optionalQueries: Promise<RankedSuggestion[]>[] = [];
-
-	if (isAscii) {
-		// Lets "ecole" find "école"
-		optionalQueries.push(getSuggestionsFromIndex(ASCII_PREFIX_INDEX, prefixLower, lang));
-	}
-
-	if (lang === 'de') {
-		// German nouns are stored capitalized ("Buch")
-		optionalQueries.push(
-			getSuggestionsFromIndex(
-				isAscii ? ASCII_PREFIX_INDEX : PREFIX_INDEX,
-				capitalize(prefixLower),
-				lang
-			)
-		);
-	}
-
-	const [standard, optional] = await Promise.all([
-		getSuggestionsFromIndex(PREFIX_INDEX, prefixLower, lang),
-		Promise.allSettled(optionalQueries)
+	const [standard, extra] = await Promise.all([
+		getSuggestionsFromIndex(required, lang),
+		Promise.allSettled(optional.map((query) => getSuggestionsFromIndex(query, lang)))
 	]);
 
-	// Use a Map for deduplication with composite key: word_lang
-	const suggestionsMap = new Map<string, RankedSuggestion>();
-	const addAll = (items: RankedSuggestion[]) =>
-		items.forEach((item) => suggestionsMap.set(`${item.word}_${item.lang}`, item));
-
-	addAll(standard);
-	for (const result of optional) {
+	const found = [...standard];
+	for (const result of extra) {
 		if (result.status === 'fulfilled') {
-			addAll(result.value);
+			found.push(...result.value);
 		} else {
 			// Still return the standard suggestions if an extra query fails
 			console.error('Optional suggest query failed, continuing...', result.reason);
 		}
 	}
 
-	return (
-		rankSuggestions(Array.from(suggestionsMap.values()), prefixLower)
-			.slice(0, MAX_SUGGESTIONS)
-			// eslint-disable-next-line @typescript-eslint/no-unused-vars
-			.map(({ frequency, ...suggestion }) => suggestion)
-	);
+	return rankSuggestions(found, prefix);
 }
 
 /**

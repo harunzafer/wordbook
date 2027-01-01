@@ -1,7 +1,11 @@
-<svelte:head>
-	<title>About Wordbook - Your Multilingual Dictionary</title>
-	<meta name="description" content="About this app" />
-</svelte:head>
+<script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+</script>
+
+<Seo
+	title="About Wordbook - Your Multilingual Dictionary"
+	description="Wordbook is an online dictionary for English learners, with simple definitions, example sentences and translations in 8 languages."
+/>
 
 <div class="prose max-w-4xl mx-auto">
 	<h2>Welcome to Wordbook</h2>

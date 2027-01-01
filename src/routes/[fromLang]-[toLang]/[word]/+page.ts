@@ -2,6 +2,7 @@ import type { PageLoad } from './$types';
 import { error } from '@sveltejs/kit';
 import type { Language } from '$lib/types/language';
 import { ALL_LANGUAGES } from '$lib/types/language';
+import type { LookupResponse } from '$lib/types';
 
 export const load: PageLoad = async ({ params, fetch }) => {
 	const { fromLang, toLang, word } = params;
@@ -24,7 +25,8 @@ export const load: PageLoad = async ({ params, fetch }) => {
 		throw error(400, 'Word parameter is required');
 	}
 
-	const normalizedWord = word.toLowerCase().trim();
+	// Keep the casing: the lookup API needs it for German nouns and proper names
+	const normalizedWord = word.trim();
 
 	// Fetch translations in the specified direction (fromLang -> toLang)
 	try {
@@ -38,13 +40,15 @@ export const load: PageLoad = async ({ params, fetch }) => {
 			})
 		});
 
-		let translations = null;
+		let translations: LookupResponse | null = null;
 		if (response.ok) {
 			translations = await response.json();
 		}
 
 		return {
-			word: normalizedWord,
+			// Prefer the dictionary's own spelling ("book" for /en-fr/Book)
+			word: translations?.word ?? normalizedWord,
+			notFound: response.status === 404,
 			fromLang: fromLang as Language,
 			toLang: toLang as Language,
 			translations
@@ -53,6 +57,7 @@ export const load: PageLoad = async ({ params, fetch }) => {
 		console.error('Error fetching translations:', err);
 		return {
 			word: normalizedWord,
+			notFound: false,
 			fromLang: fromLang as Language,
 			toLang: toLang as Language,
 			translations: null

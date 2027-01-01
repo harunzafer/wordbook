@@ -1,22 +1,10 @@
 <script lang="ts">
 	import * as m from '$lib/paraglide/messages.js';
-	import type { Language } from '$lib/types/language';
-
-	interface Translation {
-		word: string;
-		translation: string;
-		description: string;
-		example: string;
-		type: string;
-	}
-
-	interface TranslationData {
-		word: string;
-		translations: Translation[];
-	}
+	import type { Language, Word } from '$lib/types';
+	import { getLanguageName } from '$lib/utils/language-names';
 
 	interface Props {
-		translations: TranslationData | null;
+		translations: Word | null;
 		fromLang: Language;
 		toLang: Language;
 		showEmptyMessage?: boolean;
@@ -24,25 +12,10 @@
 
 	let { translations = null, fromLang, toLang, showEmptyMessage = true }: Props = $props();
 
-	// Map language codes to translated language names
-	function getLanguageName(lang: Language): string {
-		const langNames: Record<Language, () => string> = {
-			en: m.lang_en,
-			fr: m.lang_fr,
-			de: m.lang_de,
-			it: m.lang_it,
-			pl: m.lang_pl,
-			pt: m.lang_pt,
-			es: m.lang_es,
-			tr: m.lang_tr
-		};
-		return langNames[lang]?.() ?? lang;
-	}
-
 	const fromLangName = $derived(getLanguageName(fromLang));
 	const toLangName = $derived(getLanguageName(toLang));
 
-	function isEmpty(obj: TranslationData | null): boolean {
+	function isEmpty(obj: Word | null): boolean {
 		return !obj || (Array.isArray(obj.translations) && obj.translations.length === 0);
 	}
 </script>

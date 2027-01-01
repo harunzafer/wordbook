@@ -1,15 +1,10 @@
 <script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
 	import SearchBox from '$lib/components/SearchBox.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 </script>
 
-<svelte:head>
-	<title>{m.site_title()}</title>
-	<meta
-		name="description"
-		content={m.site_description()}
-	/>
-</svelte:head>
+<Seo title={m.site_title()} description={m.site_description()} />
 
 <div class="hero min-h-[60vh] pb-96">
 	<div class="hero-content text-center">

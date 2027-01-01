@@ -1,10 +1,11 @@
-<svelte:head>
-	<title>Terms of Use - Wordbook.ca</title>
-	<meta
-		name="description"
-		content="Terms of Use - Your Multilingual Dictionary. Get in touch with us for questions, suggestions, or feedback."
-	/>
-</svelte:head>
+<script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+</script>
+
+<Seo
+	title="Terms of Use - Wordbook"
+	description="The terms that govern your access to and use of Wordbook.ca."
+/>
 
 <div class="prose max-w-4xl mx-auto">
 	<h1>Terms of Use</h1>

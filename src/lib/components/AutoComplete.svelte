@@ -102,7 +102,7 @@
 		const submittedWord = word || inputValue;
 		const submittedLang = wordLang || 'en'; // Default to English if language unknown
 		if (submittedWord && onsubmit) {
-			onsubmit(submittedWord.toLowerCase(), submittedLang);
+			onsubmit(submittedWord, submittedLang);
 		}
 	}
 

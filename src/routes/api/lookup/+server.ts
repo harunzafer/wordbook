@@ -2,6 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { GetCommand } from '@aws-sdk/lib-dynamodb';
 import { dynamoDbClient, WORDBOOK_TABLE_NAME } from '$lib/server/db/dynamodb';
+import { capitalize } from '$lib/utils/text';
 import type {
 	LookupRequest,
 	LookupResponse,
@@ -109,6 +110,29 @@ function transformWord(
 }
 
 /**
+ * Find a word regardless of the casing it was typed in
+ * Keys are case-sensitive and keep original casing (German nouns, proper names),
+ * so try the word as given, then lowercase, then capitalized.
+ */
+async function findWord(
+	word: string,
+	lang: string
+): Promise<EnglishWordItem | NonEnglishWordItem | null> {
+	const lower = word.toLowerCase();
+
+	for (const candidate of new Set([word, lower, capitalize(lower)])) {
+		const { Item } = await dynamoDbClient.send(
+			new GetCommand({ TableName: WORDBOOK_TABLE_NAME, Key: { word: candidate, lang } })
+		);
+		if (Item) {
+			return Item as EnglishWordItem | NonEnglishWordItem;
+		}
+	}
+
+	return null;
+}
+
+/**
  * POST /api/lookup
  * Lookup a word and return its translations
  */
@@ -123,28 +147,15 @@ export const POST: RequestHandler = async ({ request }) => {
 
 		const { word, from_lang, to_lang } = data;
 
-		// Query DynamoDB
-		const command = new GetCommand({
-			TableName: WORDBOOK_TABLE_NAME,
-			Key: {
-				word,
-				lang: from_lang
-			}
-		});
-
-		const response = await dynamoDbClient.send(command);
+		const item = await findWord(word, from_lang);
 
 		// Check if word was found
-		if (!response.Item) {
+		if (!item) {
 			return json({ statusCode: 404, message: 'Word not found' }, { status: 404 });
 		}
 
 		// Transform and return the word
-		const wordData = transformWord(
-			response.Item as EnglishWordItem | NonEnglishWordItem,
-			from_lang as Language,
-			to_lang as Language
-		);
+		const wordData = transformWord(item, from_lang as Language, to_lang as Language);
 
 		return json(wordData as LookupResponse);
 	} catch (error) {

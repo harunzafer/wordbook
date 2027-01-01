@@ -38,7 +38,7 @@
 			// Determine the other language (not the suggestion's language)
 			const otherLang = lang === 'en' ? effectiveLang : 'en';
 			// Navigate to: fromLang-toLang/word
-			goto(`/${lang}-${otherLang}/${word.toLowerCase()}`);
+			goto(`/${lang}-${otherLang}/${encodeURIComponent(word.trim())}`);
 		}
 	}
 

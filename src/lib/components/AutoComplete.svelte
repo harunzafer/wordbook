@@ -1,7 +1,16 @@
+<script module lang="ts">
+	import type { Suggestion, SuggestResponse } from '$lib/types';
+	import { Cache } from '$lib/utils/cache';
+
+	// Shared by every search box, so it survives moving between pages
+	const cache = new Cache<SuggestResponse>();
+</script>
+
 <script lang="ts">
 	import Keyboard from './Keyboard.svelte';
 	import type { Snippet } from 'svelte';
 	import type { Language } from '$lib/types/language';
+	import { delayed } from '$lib/utils/delayed.svelte';
 	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
@@ -25,54 +34,75 @@
 
 	let inputValue = $state('');
 	let inputElement: HTMLInputElement;
-	let suggestions = $state<Array<{ word: string; lang: string; ascii?: string }>>([]);
+	let suggestions = $state<SuggestResponse>([]);
 	let highlightIndex = $state<number | null>(null);
 	let isLoading = $state(false);
-	let debounceTimeout: ReturnType<typeof setTimeout> | null = null;
+	let debounceTimeout: ReturnType<typeof setTimeout> | undefined;
+	let request: AbortController | undefined;
 
+	const showSpinner = delayed(() => isLoading);
+
+	const MIN_PREFIX_LENGTH = 3;
 	const DEBOUNCE_DELAY = 300;
 	const MAX_SUGGESTIONS = 10;
 
-	async function fetchSuggestions() {
-		if (!inputValue || inputValue.length < 3) {
-			suggestions = [];
-			highlightIndex = null;
-			return;
-		}
+	function showSuggestions(results: SuggestResponse) {
+		suggestions = results;
+		highlightIndex = null;
+	}
 
+	/** Forget the search in progress, so a late answer can't replace a newer one */
+	function cancelSearch() {
+		clearTimeout(debounceTimeout);
+		request?.abort();
+		isLoading = false;
+	}
+
+	function closeSuggestions() {
+		cancelSearch();
+		showSuggestions([]);
+	}
+
+	async function fetchSuggestions(prefix: string, cacheKey: string) {
+		const { signal } = (request = new AbortController());
 		isLoading = true;
 		try {
 			// Search both English and user's selected language
 			const response = await fetch('/api/suggest', {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
-				body: JSON.stringify({
-					prefix: inputValue.toLowerCase(),
-					lang
-				})
+				body: JSON.stringify({ prefix, lang }),
+				signal
 			});
+			if (!response.ok) throw new Error(`Status ${response.status}`);
 
-			if (response.ok) {
-				const data = await response.json();
-				// API returns array directly, not wrapped in object
-				// Don't open the list if the user has already moved on
-				const isFocused = document.activeElement === inputElement;
-				suggestions = isFocused && Array.isArray(data) ? data : [];
-				highlightIndex = null;
-			}
+			const results: SuggestResponse = await response.json();
+			cache.set(cacheKey, results);
+			showSuggestions(results);
 		} catch (error) {
+			if (signal.aborted) return;
 			console.error('Error fetching suggestions:', error);
-			suggestions = [];
-		} finally {
-			isLoading = false;
+			showSuggestions([]);
 		}
+		isLoading = false;
 	}
 
 	function handleInput() {
-		if (debounceTimeout) {
-			clearTimeout(debounceTimeout);
+		cancelSearch();
+
+		const prefix = inputValue.toLowerCase();
+		if (prefix.length < MIN_PREFIX_LENGTH) {
+			showSuggestions([]);
+			return;
 		}
-		debounceTimeout = setTimeout(fetchSuggestions, DEBOUNCE_DELAY);
+
+		const cacheKey = `${lang}:${prefix}`;
+		const cached = cache.get(cacheKey);
+		if (cached) {
+			showSuggestions(cached);
+		} else {
+			debounceTimeout = setTimeout(() => fetchSuggestions(prefix, cacheKey), DEBOUNCE_DELAY);
+		}
 	}
 
 	function handleKeydown(e: KeyboardEvent) {
@@ -92,15 +122,13 @@
 				selectSuggestion(suggestions[highlightIndex]);
 			}
 		} else if (e.key === 'Escape') {
-			suggestions = [];
-			highlightIndex = null;
+			closeSuggestions();
 		}
 	}
 
-	function selectSuggestion(suggestion: { word: string; lang: string; ascii?: string }) {
+	function selectSuggestion(suggestion: Suggestion) {
 		inputValue = suggestion.word;
-		suggestions = [];
-		highlightIndex = null;
+		closeSuggestions();
 		submitValue(suggestion.word, suggestion.lang);
 	}
 
@@ -117,13 +145,9 @@
 		if (highlightIndex !== null && suggestions[highlightIndex]) {
 			selectSuggestion(suggestions[highlightIndex]);
 		} else if (inputValue) {
+			closeSuggestions();
 			submitValue();
 		}
-	}
-
-	function clearSuggestions() {
-		suggestions = [];
-		highlightIndex = null;
 	}
 
 	function handleCharacterClick(character: string) {
@@ -167,11 +191,15 @@
 					aria-activedescendant={highlightIndex !== null ? optionId(highlightIndex) : undefined}
 					oninput={handleInput}
 					onkeydown={handleKeydown}
-					onblur={clearSuggestions}
+					onblur={closeSuggestions}
 				/>
 
-				{#if isLoading}
-					<span class="loading loading-sm loading-spinner text-primary"></span>
+				{#if showSpinner.current}
+					<span
+						data-testid="suggestions-loading"
+						class="loading loading-sm loading-spinner text-primary"
+						aria-hidden="true"
+					></span>
 				{/if}
 
 				<!-- Language selector (if provided) -->

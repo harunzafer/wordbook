@@ -1,8 +1,12 @@
 import type { PageLoad } from './$types';
+import { browser } from '$app/environment';
 import { error } from '@sveltejs/kit';
 import type { Language } from '$lib/types/language';
 import { ALL_LANGUAGES } from '$lib/types/language';
 import type { LookupResponse } from '$lib/types';
+import { Cache } from '$lib/utils/cache';
+
+const lookups = new Cache<LookupResponse>();
 
 export const load: PageLoad = async ({ params, fetch }) => {
 	const { fromLang, toLang, word } = params;
@@ -28,6 +32,18 @@ export const load: PageLoad = async ({ params, fetch }) => {
 	// Keep the casing: the lookup API needs it for German nouns and proper names
 	const normalizedWord = word.trim();
 
+	const cacheKey = `${fromLang}-${toLang}/${normalizedWord}`;
+	const cached = lookups.get(cacheKey);
+	if (cached) {
+		return {
+			word: cached.word,
+			notFound: false,
+			fromLang: fromLang as Language,
+			toLang: toLang as Language,
+			translations: cached
+		};
+	}
+
 	// Fetch translations in the specified direction (fromLang -> toLang)
 	try {
 		const response = await fetch('/api/lookup', {
@@ -43,6 +59,8 @@ export const load: PageLoad = async ({ params, fetch }) => {
 		let translations: LookupResponse | null = null;
 		if (response.ok) {
 			translations = await response.json();
+			// This also runs on the server, where a cache would be shared by all visitors
+			if (browser && translations) lookups.set(cacheKey, translations);
 		}
 
 		return {

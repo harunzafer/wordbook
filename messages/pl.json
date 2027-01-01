@@ -36,6 +36,7 @@
 	"aria_translation_language": "Język tłumaczenia: {language}",
 	"aria_suggestions": "Podpowiedzi",
 	"aria_close_tooltip": "Zamknij podpowiedź",
+	"loading": "Ładowanie…",
 	"no_translations_found": "Nie znaleziono tłumaczeń",
 	"lang_en": "Angielski",
 	"lang_fr": "Francuski",

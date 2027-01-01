@@ -5,6 +5,9 @@ import { dynamoDbClient, WORDBOOK_TABLE_NAME } from '$lib/server/db/dynamodb';
 import { capitalize } from '$lib/utils/text';
 import type { SuggestRequest, SuggestResponse, Suggestion, Language } from '$lib/types';
 
+/** The autocomplete list shows this many */
+const MAX_SUGGESTIONS = 10;
+
 interface SuggestIndex {
 	name: string;
 	partitionKey: string;
@@ -141,7 +144,7 @@ async function getSuggestionsFromIndex(
 }
 
 /**
- * Get all suggestions, deduplicated and ranked
+ * Get the best suggestions, deduplicated and ranked
  */
 async function getSuggestions(prefix: string, lang: Language): Promise<Suggestion[]> {
 	const prefixLower = prefix.toLowerCase();
@@ -186,9 +189,11 @@ async function getSuggestions(prefix: string, lang: Language): Promise<Suggestio
 		}
 	}
 
-	return rankSuggestions(Array.from(suggestionsMap.values()), prefixLower).map(
-		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		({ frequency, ...suggestion }) => suggestion
+	return (
+		rankSuggestions(Array.from(suggestionsMap.values()), prefixLower)
+			.slice(0, MAX_SUGGESTIONS)
+			// eslint-disable-next-line @typescript-eslint/no-unused-vars
+			.map(({ frequency, ...suggestion }) => suggestion)
 	);
 }
 

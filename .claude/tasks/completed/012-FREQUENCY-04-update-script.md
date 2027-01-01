@@ -1,6 +1,6 @@
 # Generate Database Update Script
 
-**Status:** In Progress
+**Status:** Completed
 **Story:** 012-FREQUENCY
 
 ## Overview
@@ -15,7 +15,7 @@ Create and run a script to batch update all word entries in DynamoDB with freque
 - [x] Script created in `/scripts/` directory
 - [x] Includes dry-run option
 - [x] Progress logging implemented
-- [ ] Successfully updates all word entries
+- [x] Successfully updates all word entries
 - [x] Words without frequency are left unchanged (the API sorts them last)
 
 ## Technical Notes
@@ -36,4 +36,4 @@ Create and run a script to batch update all word entries in DynamoDB with freque
 ## Notes
 - `scripts/upload-frequencies.ts` is written. Dry run: 332,409 words, about 1.02 million write units, $0.64.
 - Tested against a local stand-in for DynamoDB, including resuming after a failure.
-- Still to do: run it on the real table. Needs a temporary key in `.env.upload` that allows `dynamodb:UpdateItem`.
+- Run on the real table on 2027-01-01: all 332,409 words updated in about 7 minutes. 5,000 words compared with the backup: score set, every other field identical.

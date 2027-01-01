@@ -1,6 +1,6 @@
 # Update DynamoDB Schema
 
-**Status:** Not Started
+**Status:** Completed
 **Story:** 012-FREQUENCY
 
 ## Overview
@@ -12,9 +12,9 @@ Add a `frequency` field to the DynamoDB word schema and update TypeScript types.
 - Document schema change
 
 ## Acceptance Criteria
-- [ ] Frequency field format decided (rank/score/occurrences)
-- [ ] TypeScript types updated in `src/lib/types.ts`
-- [ ] Schema change documented
+- [x] Frequency field format decided (rank/score/occurrences)
+- [x] TypeScript types updated in `src/lib/types.ts`
+- [x] Schema change documented
 
 ## Technical Notes
 - Field should be optional initially (backward compatibility)
@@ -26,3 +26,7 @@ Add a `frequency` field to the DynamoDB word schema and update TypeScript types.
 
 ## Dependencies
 - Task 035-2 (frequency format decided)
+
+## Notes
+- Optional `frequency` number on word items: a Zipf score. Types are in `src/lib/types/word.ts`.
+- It is not part of the API response; it is only used for sorting.

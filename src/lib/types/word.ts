@@ -51,6 +51,8 @@ export interface EnglishWordItem {
 	lang: 'en';
 	prefix: string;
 	meanings: EnglishWordMeaning[];
+	/** Zipf score (log10 of occurrences per billion words); missing for rare words and phrases */
+	frequency?: number;
 }
 
 /**
@@ -72,8 +74,10 @@ export interface NonEnglishWordItem {
 	lang: Exclude<Language, 'en'>;
 	prefix: string;
 	ascii?: string;
-	prefixAscii?: string;
+	asciiPrefix?: string;
 	translations: NonEnglishTranslation[];
+	/** Zipf score (log10 of occurrences per billion words); missing for rare words and phrases */
+	frequency?: number;
 }
 
 /**

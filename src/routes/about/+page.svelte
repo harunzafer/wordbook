@@ -43,4 +43,14 @@
 		Wordbook is designed to be your English learning companion, empowering you to unlock the world
 		of English at your fingertips!
 	</p>
+
+	<h2>Credits</h2>
+
+	<p>
+		Word suggestions are ordered using
+		<a href="https://github.com/hermitdave/FrequencyWords">FrequencyWords</a> by Hermit Dave, based
+		on <a href="https://opus.nlpl.eu/OpenSubtitles2018.php">OpenSubtitles 2018</a> and licensed
+		under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. We converted
+		the word counts to frequency scores.
+	</p>
 </div>

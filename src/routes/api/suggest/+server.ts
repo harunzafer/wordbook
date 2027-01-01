@@ -51,22 +51,43 @@ function isValidRequest(data: unknown): data is SuggestRequest {
 	return true;
 }
 
+/** A suggestion with its Zipf frequency score, which is only used for sorting */
+interface RankedSuggestion extends Suggestion {
+	frequency: number;
+}
+
 /**
- * Transform DynamoDB item to Suggestion format
+ * Transform DynamoDB item to a suggestion
  * Removes unnecessary fields like translations, meanings, prefix
  */
-function transformSuggestion(item: Record<string, unknown>): Suggestion {
-	const suggestion: Suggestion = {
+function transformSuggestion(item: Record<string, unknown>): RankedSuggestion {
+	return {
 		word: item.word as string,
-		lang: item.lang as Language
+		lang: item.lang as Language,
+		// Only non-English words have an accent-stripped form
+		...(item.ascii ? { ascii: item.ascii as string } : {}),
+		// Words without a frequency are rare words or phrases, so they go last
+		frequency: typeof item.frequency === 'number' ? item.frequency : -1
 	};
+}
 
-	// Include ascii field if present (for non-English words)
-	if (item.ascii) {
-		suggestion.ascii = item.ascii as string;
-	}
+/**
+ * Sort exact matches first, then the most common words, then alphabetically
+ * Accents and case are ignored
+ */
+function rankSuggestions(items: RankedSuggestion[], prefix: string): RankedSuggestion[] {
+	const foldedKey = (item: Suggestion) => (item.ascii ?? item.word).toLowerCase();
+	const isExact = (item: Suggestion) =>
+		foldedKey(item) === prefix || item.word.toLowerCase() === prefix;
 
-	return suggestion;
+	return items.sort((a, b) => {
+		const exact = Number(isExact(b)) - Number(isExact(a));
+		if (exact !== 0) return exact;
+		if (a.frequency !== b.frequency) return b.frequency - a.frequency;
+
+		const [keyA, keyB] = [foldedKey(a), foldedKey(b)];
+		return keyA < keyB ? -1 : keyA > keyB ? 1 : 0;
+	});
 }
 
 /**
@@ -80,40 +101,54 @@ async function getSuggestionsFromIndex(
 	index: SuggestIndex,
 	sortPrefix: string,
 	lang: Language
-): Promise<Suggestion[]> {
-	const command = new QueryCommand({
-		TableName: WORDBOOK_TABLE_NAME,
-		IndexName: index.name,
-		KeyConditionExpression: `#pk = :prefix3 AND begins_with(#sk, :fullPrefix)`,
-		FilterExpression: '#lang = :en OR #lang = :userLang',
-		// Use ExpressionAttributeNames for reserved keywords like "ascii"
-		ExpressionAttributeNames: {
-			'#pk': index.partitionKey,
-			'#sk': index.sortKey,
-			'#lang': 'lang'
-		},
-		ExpressionAttributeValues: {
-			':prefix3': sortPrefix.substring(0, 3).toLowerCase(),
-			':fullPrefix': sortPrefix,
-			':en': 'en',
-			':userLang': lang
-		}
-	});
+): Promise<RankedSuggestion[]> {
+	const suggestions: RankedSuggestion[] = [];
+	let startKey: Record<string, unknown> | undefined;
 
-	const response = await dynamoDbClient.send(command);
-	return (response.Items ?? []).map(transformSuggestion);
+	// DynamoDB returns at most 1 MB per page. Common prefixes ("con") take several pages, and
+	// the most frequent words can be on any of them, so read them all before ranking.
+	do {
+		const response = await dynamoDbClient.send(
+			new QueryCommand({
+				TableName: WORDBOOK_TABLE_NAME,
+				IndexName: index.name,
+				KeyConditionExpression: `#pk = :prefix3 AND begins_with(#sk, :fullPrefix)`,
+				FilterExpression: '#lang = :en OR #lang = :userLang',
+				ProjectionExpression: '#word, #lang, #ascii, #frequency',
+				ExpressionAttributeNames: {
+					'#pk': index.partitionKey,
+					'#sk': index.sortKey,
+					'#word': 'word',
+					'#lang': 'lang',
+					'#ascii': 'ascii',
+					'#frequency': 'frequency'
+				},
+				ExpressionAttributeValues: {
+					':prefix3': sortPrefix.substring(0, 3).toLowerCase(),
+					':fullPrefix': sortPrefix,
+					':en': 'en',
+					':userLang': lang
+				},
+				ExclusiveStartKey: startKey
+			})
+		);
+
+		suggestions.push(...(response.Items ?? []).map(transformSuggestion));
+		startKey = response.LastEvaluatedKey;
+	} while (startKey);
+
+	return suggestions;
 }
 
 /**
- * Get all suggestions, deduplicated and sorted alphabetically ignoring accents and case
- * (so an exact match always comes first)
+ * Get all suggestions, deduplicated and ranked
  */
 async function getSuggestions(prefix: string, lang: Language): Promise<Suggestion[]> {
 	const prefixLower = prefix.toLowerCase();
 	// The accent-stripped index can only match input that has no accents itself
 	const isAscii = /^[\x20-\x7e]+$/.test(prefixLower);
 
-	const optionalQueries: Promise<Suggestion[]>[] = [];
+	const optionalQueries: Promise<RankedSuggestion[]>[] = [];
 
 	if (isAscii) {
 		// Lets "ecole" find "école"
@@ -137,8 +172,8 @@ async function getSuggestions(prefix: string, lang: Language): Promise<Suggestio
 	]);
 
 	// Use a Map for deduplication with composite key: word_lang
-	const suggestionsMap = new Map<string, Suggestion>();
-	const addAll = (items: Suggestion[]) =>
+	const suggestionsMap = new Map<string, RankedSuggestion>();
+	const addAll = (items: RankedSuggestion[]) =>
 		items.forEach((item) => suggestionsMap.set(`${item.word}_${item.lang}`, item));
 
 	addAll(standard);
@@ -151,11 +186,10 @@ async function getSuggestions(prefix: string, lang: Language): Promise<Suggestio
 		}
 	}
 
-	const sortKey = (item: Suggestion) => (item.ascii ?? item.word).toLowerCase();
-	return Array.from(suggestionsMap.values()).sort((a, b) => {
-		const [keyA, keyB] = [sortKey(a), sortKey(b)];
-		return keyA < keyB ? -1 : keyA > keyB ? 1 : 0;
-	});
+	return rankSuggestions(Array.from(suggestionsMap.values()), prefixLower).map(
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
+		({ frequency, ...suggestion }) => suggestion
+	);
 }
 
 /**

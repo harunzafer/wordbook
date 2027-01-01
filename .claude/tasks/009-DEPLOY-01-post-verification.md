@@ -19,7 +19,7 @@ Verify production deployment works correctly and set up monitoring.
 - [x] Analytics showing data
 - [ ] No production errors in Vercel logs
 - [ ] Performance acceptable (Lighthouse check)
-- [ ] Browser check: navigation links, UI language switching, mobile view, no console errors (from 008-TESTING-01)
+- [ ] Browser check: navigation links, UI language switching, mobile view, no console errors (from 008-TESTING-01; passed on a local production build, repeat in production)
 
 ## Technical Notes
 - Test thoroughly on production

@@ -1,22 +1,35 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { deLocalizeUrl, getLocale } from '$lib/paraglide/runtime';
+	import {
+		baseLocale,
+		deLocalizeUrl,
+		getLocale,
+		locales,
+		localizeHref,
+		type Locale
+	} from '$lib/paraglide/runtime';
+	import { stripTrailingSlash } from '$lib/utils/text';
 
 	interface Props {
 		title: string;
 		description: string;
-		/** Canonical path, if it differs from the current URL's path */
+		/** Path without a UI language prefix, if it differs from the current URL's path */
 		path?: string;
+		/** False if the page content is English whatever the UI language */
+		translated?: boolean;
 		noindex?: boolean;
 	}
 
-	let { title, description, path, noindex = false }: Props = $props();
+	let { title, description, path, translated = true, noindex = false }: Props = $props();
 
 	const SITE_URL = 'https://wordbook.ca';
 
-	// The UI language comes from a cookie, not the URL, so /fr/about and /about are the same page.
-	// That is also why there are no hreflang tags: they need a separate URL per language.
-	const canonicalUrl = $derived(SITE_URL + (path ?? deLocalizeUrl(page.url).pathname));
+	const basePath = $derived(path ?? deLocalizeUrl(page.url).pathname);
+	const urlFor = (locale: Locale) =>
+		SITE_URL + stripTrailingSlash(localizeHref(basePath, { locale }));
+
+	// Untranslated pages are duplicates under every language prefix, so they all point to English
+	const canonicalUrl = $derived(urlFor(translated ? getLocale() : baseLocale));
 </script>
 
 <svelte:head>
@@ -26,6 +39,12 @@
 		<meta name="robots" content="noindex" />
 	{:else}
 		<link rel="canonical" href={canonicalUrl} />
+		{#if translated}
+			{#each locales as locale (locale)}
+				<link rel="alternate" hreflang={locale} href={urlFor(locale)} />
+			{/each}
+			<link rel="alternate" hreflang="x-default" href={urlFor(baseLocale)} />
+		{/if}
 	{/if}
 
 	<meta property="og:type" content="website" />

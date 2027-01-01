@@ -5,6 +5,7 @@
 <Seo
 	title="Privacy Policy - Wordbook"
 	description="How Wordbook.ca collects, uses, maintains and discloses information from its users."
+	translated={false}
 />
 
 <div class="prose max-w-4xl mx-auto">

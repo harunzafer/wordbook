@@ -3,6 +3,7 @@
 	import ThemeToggle from './ThemeToggle.svelte';
 	import UILanguageSelector from './UILanguageSelector.svelte';
 	import * as m from '$lib/paraglide/messages.js';
+	import { localizeHref } from '$lib/paraglide/runtime';
 </script>
 
 <header class="navbar bg-base-100 shadow-sm">
@@ -28,21 +29,21 @@
 				tabindex="0"
 				class="menu menu-sm dropdown-content bg-base-100 rounded-box z-[1] mt-3 w-52 p-2 shadow"
 			>
-				<li><a href="/">{m.nav_home()}</a></li>
-				<li><a href="/about">{m.nav_about()}</a></li>
-				<li><a href="/contact">{m.nav_contact()}</a></li>
+				<li><a href={localizeHref('/')}>{m.nav_home()}</a></li>
+				<li><a href={localizeHref('/about')}>{m.nav_about()}</a></li>
+				<li><a href={localizeHref('/contact')}>{m.nav_contact()}</a></li>
 			</ul>
 		</div>
-		<a href="/" class="btn btn-ghost text-xl">
+		<a href={localizeHref('/')} class="btn btn-ghost text-xl">
 			<BookMarked size={24} />
 			Wordbook
 		</a>
 	</div>
 	<div class="navbar-center hidden lg:flex">
 		<ul class="menu menu-horizontal px-1">
-			<li><a href="/">{m.nav_home()}</a></li>
-			<li><a href="/about">{m.nav_about()}</a></li>
-			<li><a href="/contact">{m.nav_contact()}</a></li>
+			<li><a href={localizeHref('/')}>{m.nav_home()}</a></li>
+			<li><a href={localizeHref('/about')}>{m.nav_about()}</a></li>
+			<li><a href={localizeHref('/contact')}>{m.nav_contact()}</a></li>
 		</ul>
 	</div>
 	<div class="navbar-end">

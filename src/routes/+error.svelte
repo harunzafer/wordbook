@@ -2,13 +2,14 @@
 	import { page } from '$app/stores';
 	import { goto } from '$app/navigation';
 	import * as m from '$lib/paraglide/messages.js';
+	import { localizeHref } from '$lib/paraglide/runtime';
 
 	function goBack() {
 		window.history.back();
 	}
 
 	function goHome() {
-		goto('/');
+		goto(localizeHref('/'));
 	}
 
 	const is404 = $derived($page.status === 404);

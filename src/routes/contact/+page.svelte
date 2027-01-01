@@ -5,6 +5,7 @@
 <Seo
 	title="Contact Wordbook - Your Multilingual Dictionary"
 	description="Get in touch with Wordbook with your questions, suggestions or feedback."
+	translated={false}
 />
 
 <div class="prose max-w-4xl mx-auto">

@@ -5,6 +5,7 @@
 <Seo
 	title="About Wordbook - Your Multilingual Dictionary"
 	description="Wordbook is an online dictionary for English learners, with simple definitions, example sentences and translations in 8 languages."
+	translated={false}
 />
 
 <div class="prose max-w-4xl mx-auto">

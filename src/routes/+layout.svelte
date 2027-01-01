@@ -4,6 +4,7 @@
 	import { preferences } from '$lib/stores/preferences.svelte';
 	import { browser } from '$app/environment';
 	import * as m from '$lib/paraglide/messages.js';
+	import { localizeHref } from '$lib/paraglide/runtime';
 
 	let { children } = $props();
 
@@ -30,8 +31,8 @@
 		<div class="flex flex-wrap items-center justify-between gap-4 w-full max-w-6xl">
 			<p class="text-sm">&copy; 2025 Wordbook. All rights reserved.</p>
 			<div class="flex gap-4">
-				<a href="/privacy" class="link link-hover text-sm">{m.footer_privacy()}</a>
-				<a href="/terms" class="link link-hover text-sm">{m.footer_terms()}</a>
+				<a href={localizeHref('/privacy')} class="link link-hover text-sm">{m.footer_privacy()}</a>
+				<a href={localizeHref('/terms')} class="link link-hover text-sm">{m.footer_terms()}</a>
 			</div>
 		</div>
 	</footer>

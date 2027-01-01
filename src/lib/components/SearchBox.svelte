@@ -6,6 +6,7 @@
 	import { preferences } from '$lib/stores/preferences.svelte';
 	import { NO_LANGUAGE_SELECTED } from '$lib/types/language';
 	import * as m from '$lib/paraglide/messages.js';
+	import { localizeHref } from '$lib/paraglide/runtime';
 
 	interface Props {
 		placeholder?: string;
@@ -38,7 +39,7 @@
 			// Determine the other language (not the suggestion's language)
 			const otherLang = lang === 'en' ? effectiveLang : 'en';
 			// Navigate to: fromLang-toLang/word
-			goto(`/${lang}-${otherLang}/${encodeURIComponent(word.trim())}`);
+			goto(localizeHref(`/${lang}-${otherLang}/${encodeURIComponent(word.trim())}`));
 		}
 	}
 

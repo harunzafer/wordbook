@@ -1,6 +1,6 @@
 # Add SEO Metadata and Open Graph Tags
 
-**Status:** In Progress
+**Status:** Completed
 **Story:** 001-SEO
 
 ## Overview
@@ -15,7 +15,7 @@ Add proper meta tags for SEO and social sharing.
 ## Acceptance Criteria
 - [x] Each page has unique title and description
 - [x] Open Graph tags for social sharing
-- [ ] Language meta tags (hreflang)
+- [x] Language meta tags (hreflang)
 - [x] Favicon configured (book-marked icon with light/dark theme support)
 
 ## Technical Notes
@@ -32,5 +32,6 @@ Add proper meta tags for SEO and social sharing.
 
 ## Notes
 - Tags are in `src/lib/components/Seo.svelte`, including canonical URLs and `noindex` for words that are not found.
-- hreflang needs a separate URL per UI language. Task 016 chose a cookie-based locale instead, so `/fr/about` and `/about` are the same page. Decide whether to switch to URL-based locales.
+- Each UI language now has its own URL (`/fr`, `/de/en-de/book`; English has no prefix). This replaces the cookie-based approach from task 016. Visitors on a URL without a prefix are redirected to their saved or browser language.
+- About, contact, privacy and terms have English content only, so they point to the English URL and have no hreflang tags.
 - No `og:image` yet; there is no suitable image in the repo.

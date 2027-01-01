@@ -5,6 +5,7 @@
 <Seo
 	title="Terms of Use - Wordbook"
 	description="The terms that govern your access to and use of Wordbook.ca."
+	translated={false}
 />
 
 <div class="prose max-w-4xl mx-auto">

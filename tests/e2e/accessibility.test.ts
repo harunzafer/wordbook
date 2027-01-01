@@ -5,6 +5,7 @@ import { expect, savePreferences, test } from './test';
 const PAGES = [
 	'/',
 	'/en-fr/book',
+	'/en-fr/pain',
 	'/en-fr/zzzzqqq',
 	'/about',
 	'/contact',

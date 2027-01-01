@@ -18,6 +18,46 @@ test.describe('in French', () => {
 		await expect(page.getByRole('table')).toContainText('school');
 	});
 
+	test('finds typed words in English and the chosen language', async ({ page, open, search }) => {
+		await open('/fr');
+		const table = page.getByRole('table');
+		const searches = [
+			{ typed: 'livre', path: '/fr/fr-en/livre', translation: 'book' },
+			{ typed: 'book', path: '/fr/en-fr/book', translation: 'livre' },
+			{ typed: 'ecole', path: '/fr/fr-en/%C3%A9cole', translation: 'school' }
+		];
+		for (const { typed, path, translation } of searches) {
+			await search.fill(typed);
+			await search.press('Enter');
+			await expect(page).toHaveURL(path);
+			await expect(table).toContainText(translation);
+		}
+
+		// Other languages are not searched
+		await search.fill('kitap');
+		await search.press('Enter');
+		await expect(page).toHaveURL('/fr/en-fr/kitap');
+		await expect(page.getByText('Aucune traduction trouvée')).toBeVisible();
+	});
+
+	test('links to the same spelling in the other language', async ({ page, open }) => {
+		await open('/fr/en-fr/pain');
+		await expect(page.getByRole('table')).toContainText('douleur');
+		const link = page.getByRole('main').getByRole('link', { name: 'pain' });
+		await expect(link).toHaveText('pain (Français → Anglais)');
+
+		await link.click();
+		await expect(page).toHaveURL('/fr/fr-en/pain');
+		await expect(link).toHaveText('pain (Anglais → Français)');
+		// The best translations first, not in alphabetical order
+		await expect(page.locator('tbody td:last-child:not([colspan])')).toHaveText([
+			'bread',
+			'cake',
+			'loaf',
+			'loaf'
+		]);
+	});
+
 	test('lists the most common words first', async ({ open, search, options }) => {
 		await open('/fr');
 		await search.fill('scho');

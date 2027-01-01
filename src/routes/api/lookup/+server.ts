@@ -1,7 +1,9 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { GetCommand } from '@aws-sdk/lib-dynamodb';
+import { BatchGetCommand, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { dynamoDbClient, WORDBOOK_TABLE_NAME } from '$lib/server/db/dynamodb';
+import { ASCII_PREFIX_INDEX } from '$lib/server/suggest';
+import { rankTranslations, type EnglishWordInfo } from '$lib/server/translations';
 import { spellingsToTry } from '$lib/utils/text';
 import type {
 	LookupRequest,
@@ -105,7 +107,7 @@ function transformWord(
 }
 
 /**
- * Find a word regardless of the casing it was typed in
+ * Find a word regardless of the casing it was typed in, and without its accents if needed
  */
 async function findWord(
 	word: string,
@@ -120,7 +122,78 @@ async function findWord(
 		}
 	}
 
-	return null;
+	return lang === 'en' ? null : findWordWithoutAccents(word, lang);
+}
+
+/**
+ * Find the most common word that looks like this without its accents ("ecole" -> "école")
+ */
+async function findWordWithoutAccents(
+	word: string,
+	lang: string
+): Promise<NonEnglishWordItem | null> {
+	const results = await Promise.all(
+		spellingsToTry(word).map((candidate) =>
+			dynamoDbClient.send(
+				new QueryCommand({
+					TableName: WORDBOOK_TABLE_NAME,
+					IndexName: ASCII_PREFIX_INDEX.name,
+					KeyConditionExpression: '#pk = :prefix AND #sk = :ascii',
+					FilterExpression: '#lang = :lang',
+					ExpressionAttributeNames: {
+						'#pk': ASCII_PREFIX_INDEX.partitionKey,
+						'#sk': ASCII_PREFIX_INDEX.sortKey,
+						'#lang': 'lang'
+					},
+					ExpressionAttributeValues: {
+						':prefix': candidate.substring(0, 3).toLowerCase(),
+						':ascii': candidate,
+						':lang': lang
+					}
+				})
+			)
+		)
+	);
+	const found = results.flatMap(({ Items }) => (Items ?? []) as NonEnglishWordItem[]);
+
+	return found.sort((a, b) => (b.frequency ?? -1) - (a.frequency ?? -1))[0] ?? null;
+}
+
+/**
+ * Put the best translations of a non-English word first
+ */
+async function withRankedTranslations(item: NonEnglishWordItem): Promise<NonEnglishWordItem> {
+	// DynamoDB accepts 100 keys at a time; no word has that many different translations
+	const words = [...new Set(item.translations.map(({ word }) => word))].slice(0, 100);
+	if (words.length < 2) return item;
+
+	try {
+		const { Responses } = await dynamoDbClient.send(
+			new BatchGetCommand({
+				RequestItems: {
+					[WORDBOOK_TABLE_NAME]: {
+						Keys: words.map((word) => ({ word, lang: 'en' })),
+						ProjectionExpression: '#word, #meanings, #frequency',
+						ExpressionAttributeNames: {
+							'#word': 'word',
+							'#meanings': 'meanings',
+							'#frequency': 'frequency'
+						}
+					}
+				}
+			})
+		);
+		const englishWords = (Responses?.[WORDBOOK_TABLE_NAME] ?? []) as EnglishWordInfo[];
+
+		return {
+			...item,
+			translations: rankTranslations(item.translations, item.word, item.lang, englishWords)
+		};
+	} catch (error) {
+		// The translations are still right, only in a less useful order
+		console.error('Ranking translations failed, continuing...', error);
+		return item;
+	}
 }
 
 /**
@@ -146,7 +219,8 @@ export const POST: RequestHandler = async ({ request }) => {
 		}
 
 		// Transform and return the word
-		const wordData = transformWord(item, from_lang as Language, to_lang as Language);
+		const ranked = 'translations' in item ? await withRankedTranslations(item) : item;
+		const wordData = transformWord(ranked, from_lang as Language, to_lang as Language);
 
 		return json(wordData as LookupResponse);
 	} catch (error) {

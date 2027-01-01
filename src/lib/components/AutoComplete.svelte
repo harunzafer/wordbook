@@ -183,6 +183,7 @@
 					class="grow focus:outline-none"
 					{placeholder}
 					autocomplete="off"
+					spellcheck="false"
 					role="combobox"
 					aria-label={placeholder}
 					aria-autocomplete="list"

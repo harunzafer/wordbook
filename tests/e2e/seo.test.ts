@@ -30,6 +30,17 @@ test('a missing word is not indexed', async ({ request }) => {
 	expect(html).not.toContain('rel="canonical"');
 });
 
+test('a word in the other language of the pair redirects to its own page', async ({ request }) => {
+	for (const [path, target] of [
+		['/en-fr/livre', '/fr-en/livre'],
+		['/de/en-de/buch', '/de/de-en/Buch'],
+		['/fr-en/school', '/en-fr/school']
+	]) {
+		const response = await request.get(path, { maxRedirects: 0 });
+		expect([response.status(), response.headers().location]).toEqual([307, target]);
+	}
+});
+
 test('English-only pages point to their English address', async ({ request }) => {
 	for (const path of ['/about', '/contact', '/privacy', '/terms']) {
 		const html = await (await request.get(`/fr${path}`)).text();

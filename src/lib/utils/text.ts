@@ -8,10 +8,11 @@ export function capitalize(text: string): string {
 /**
  * Spellings to try when looking up a word, in order: as typed, lowercase, capitalized
  * Dictionary keys keep their original casing (German nouns, proper names).
+ * The language matters for Turkish, where the lowercase of I is ı, and of İ is i.
  */
-export function spellingsToTry(word: string): string[] {
+export function spellingsToTry(word: string, lang?: string): string[] {
 	const lower = word.toLowerCase();
-	return [...new Set([word, lower, capitalize(lower)])];
+	return [...new Set([word, word.toLocaleLowerCase(lang), lower, capitalize(lower)])];
 }
 
 /**

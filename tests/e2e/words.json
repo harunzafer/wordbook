@@ -1143,5 +1143,62 @@
 			]
 		},
 		"word": { "S": "kitap" }
+	},
+	{
+		"ascii": { "S": "gunler" },
+		"asciiPrefix": { "S": "gun" },
+		"lang": { "S": "tr" },
+		"prefix": { "S": "gün" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "The plural form of day" },
+						"example": { "S": "I will see you in a few days." },
+						"type": { "S": "noun" },
+						"word": { "S": "dies" }
+					}
+				}
+			]
+		},
+		"word": { "S": "günler" }
+	},
+	{
+		"ascii": { "S": "verdi" },
+		"asciiPrefix": { "S": "ver" },
+		"lang": { "S": "tr" },
+		"prefix": { "S": "Ver" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "An Italian composer of operas" },
+						"example": { "S": "Verdi wrote many operas." },
+						"type": { "S": "noun" },
+						"word": { "S": "verdi" }
+					}
+				}
+			]
+		},
+		"word": { "S": "Verdi" }
+	},
+	{
+		"ascii": { "S": "vermek" },
+		"asciiPrefix": { "S": "ver" },
+		"lang": { "S": "tr" },
+		"prefix": { "S": "ver" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "To hand something to someone" },
+						"example": { "S": "Please give me the book." },
+						"type": { "S": "verb" },
+						"word": { "S": "give" }
+					}
+				}
+			]
+		},
+		"word": { "S": "vermek" }
 	}
 ]

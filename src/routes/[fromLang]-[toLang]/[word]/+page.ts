@@ -66,7 +66,8 @@ export const load: PageLoad = async ({ params, fetch, url }) => {
 
 	if (translations === null && reverse) {
 		const sitePrefix = url.pathname.split(`/${fromLang}-${toLang}/`)[0];
-		redirect(307, `${sitePrefix}/${toLang}-${fromLang}/${encodeURIComponent(reverse.word)}`);
+		const target = reverse.form ?? reverse.word;
+		redirect(307, `${sitePrefix}/${toLang}-${fromLang}/${encodeURIComponent(target)}`);
 	}
 
 	return {

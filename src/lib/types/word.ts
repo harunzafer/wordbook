@@ -22,6 +22,8 @@ export interface Translation {
  */
 export interface Word {
 	word: string;
+	/** What was looked up, if that is a form of `word` ("geliyorum" for "gelmek") */
+	form?: string;
 	lang: Language;
 	translations: Translation[];
 }

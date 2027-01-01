@@ -1,10 +1,12 @@
-<svelte:head>
-	<title>Contact Wordbook - Your Multilingual Dictionary</title>
-	<meta
-		name="description"
-		content="Contact Wordbook - Your Multilingual Dictionary. Get in touch with us for questions, suggestions, or feedback."
-	/>
-</svelte:head>
+<script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+</script>
+
+<Seo
+	title="Contact Wordbook - Your Multilingual Dictionary"
+	description="Get in touch with Wordbook with your questions, suggestions or feedback."
+	translated={false}
+/>
 
 <div class="prose max-w-4xl mx-auto">
 	<h2>Get in Touch</h2>

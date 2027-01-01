@@ -1,10 +1,12 @@
-<svelte:head>
-	<title>Privacy Policy - Wordbook.ca</title>
-	<meta
-		name="description"
-		content="Privacy Policy - Your Multilingual Dictionary. Get in touch with us for questions, suggestions, or feedback."
-	/>
-</svelte:head>
+<script lang="ts">
+	import Seo from '$lib/components/Seo.svelte';
+</script>
+
+<Seo
+	title="Privacy Policy - Wordbook"
+	description="How Wordbook.ca collects, uses, maintains and discloses information from its users."
+	translated={false}
+/>
 
 <div class="prose max-w-4xl mx-auto">
 	<h1>Privacy Policy</h1>

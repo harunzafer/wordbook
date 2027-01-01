@@ -2,7 +2,27 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { QueryCommand } from '@aws-sdk/lib-dynamodb';
 import { dynamoDbClient, WORDBOOK_TABLE_NAME } from '$lib/server/db/dynamodb';
+import { capitalize } from '$lib/utils/text';
 import type { SuggestRequest, SuggestResponse, Suggestion, Language } from '$lib/types';
+
+interface SuggestIndex {
+	name: string;
+	partitionKey: string;
+	sortKey: string;
+}
+
+const PREFIX_INDEX: SuggestIndex = {
+	name: 'prefixIndex',
+	partitionKey: 'prefix',
+	sortKey: 'word'
+};
+
+/** Same as PREFIX_INDEX, but with accents stripped. Only non-English words are in it. */
+const ASCII_PREFIX_INDEX: SuggestIndex = {
+	name: 'asciiPrefixIndex',
+	partitionKey: 'asciiPrefix',
+	sortKey: 'ascii'
+};
 
 /**
  * Validates if a value is a non-empty string
@@ -52,102 +72,90 @@ function transformSuggestion(item: Record<string, unknown>): Suggestion {
 /**
  * Query suggestions from a specific index
  * Returns suggestions in both English and user's selected language
- * Ports logic from Python words.py:get_suggestions_from_index
+ *
+ * Partition keys hold the first 3 characters in lowercase, but sort keys keep the word's
+ * original casing and begins_with is case-sensitive, so `sortPrefix` must match that casing.
  */
 async function getSuggestionsFromIndex(
-	indexName: string,
-	partitionKey: string,
-	sortKey: string,
-	prefix: string,
+	index: SuggestIndex,
+	sortPrefix: string,
 	lang: Language
 ): Promise<Suggestion[]> {
-	try {
-		const suggestions: Suggestion[] = [];
-
-		// Query using first 3 characters as partition key
+	const command = new QueryCommand({
+		TableName: WORDBOOK_TABLE_NAME,
+		IndexName: index.name,
+		KeyConditionExpression: `#pk = :prefix3 AND begins_with(#sk, :fullPrefix)`,
+		FilterExpression: '#lang = :en OR #lang = :userLang',
 		// Use ExpressionAttributeNames for reserved keywords like "ascii"
-		// Note: Prefix data is stored lowercase in the database
-		const prefix3 = prefix.substring(0, 3).toLowerCase();
-		const prefixLower = prefix.toLowerCase();
-
-		// Always search both English and user's selected language
-		const command = new QueryCommand({
-			TableName: WORDBOOK_TABLE_NAME,
-			IndexName: indexName,
-			KeyConditionExpression: `#pk = :prefix3 AND begins_with(#sk, :fullPrefix)`,
-			FilterExpression: '#lang = :en OR #lang = :userLang',
-			ExpressionAttributeNames: {
-				'#pk': partitionKey,
-				'#sk': sortKey,
-				'#lang': 'lang'
-			},
-			ExpressionAttributeValues: {
-				':prefix3': prefix3,
-				':fullPrefix': prefixLower,
-				':en': 'en',
-				':userLang': lang
-			}
-		});
-
-		const response = await dynamoDbClient.send(command);
-
-		if (response.Items) {
-			for (const item of response.Items) {
-				suggestions.push(transformSuggestion(item));
-			}
+		ExpressionAttributeNames: {
+			'#pk': index.partitionKey,
+			'#sk': index.sortKey,
+			'#lang': 'lang'
+		},
+		ExpressionAttributeValues: {
+			':prefix3': sortPrefix.substring(0, 3).toLowerCase(),
+			':fullPrefix': sortPrefix,
+			':en': 'en',
+			':userLang': lang
 		}
+	});
 
-		return suggestions;
-	} catch (error) {
-		console.error(`Error querying ${indexName}:`, error);
-		throw error;
-	}
+	const response = await dynamoDbClient.send(command);
+	return (response.Items ?? []).map(transformSuggestion);
 }
 
 /**
- * Get all suggestions by querying both indexes and deduplicating
- * Searches both English and user's selected language
- * Ports logic from Python words.py:get_suggestions
+ * Get all suggestions, deduplicated and sorted alphabetically ignoring accents and case
+ * (so an exact match always comes first)
  */
 async function getSuggestions(prefix: string, lang: Language): Promise<Suggestion[]> {
+	const prefixLower = prefix.toLowerCase();
+	// The accent-stripped index can only match input that has no accents itself
+	const isAscii = /^[\x20-\x7e]+$/.test(prefixLower);
+
+	const optionalQueries: Promise<Suggestion[]>[] = [];
+
+	if (isAscii) {
+		// Lets "ecole" find "école"
+		optionalQueries.push(getSuggestionsFromIndex(ASCII_PREFIX_INDEX, prefixLower, lang));
+	}
+
+	if (lang === 'de') {
+		// German nouns are stored capitalized ("Buch")
+		optionalQueries.push(
+			getSuggestionsFromIndex(
+				isAscii ? ASCII_PREFIX_INDEX : PREFIX_INDEX,
+				capitalize(prefixLower),
+				lang
+			)
+		);
+	}
+
+	const [standard, optional] = await Promise.all([
+		getSuggestionsFromIndex(PREFIX_INDEX, prefixLower, lang),
+		Promise.allSettled(optionalQueries)
+	]);
+
 	// Use a Map for deduplication with composite key: word_lang
 	const suggestionsMap = new Map<string, Suggestion>();
+	const addAll = (items: Suggestion[]) =>
+		items.forEach((item) => suggestionsMap.set(`${item.word}_${item.lang}`, item));
 
-	// Query prefixAsciiIndex first (for special characters)
-	try {
-		const asciiSuggestions = await getSuggestionsFromIndex(
-			'prefixAsciiIndex',
-			'prefixAscii',
-			'ascii',
-			prefix,
-			lang
-		);
-
-		for (const item of asciiSuggestions) {
-			const key = `${item.word}_${item.lang}`;
-			suggestionsMap.set(key, item);
+	addAll(standard);
+	for (const result of optional) {
+		if (result.status === 'fulfilled') {
+			addAll(result.value);
+		} else {
+			// Still return the standard suggestions if an extra query fails
+			console.error('Optional suggest query failed, continuing...', result.reason);
 		}
-	} catch (error) {
-		// Continue even if prefixAsciiIndex query fails
-		console.error('prefixAsciiIndex query failed, continuing...', error);
 	}
 
-	// Query prefixIndex (standard)
-	const standardSuggestions = await getSuggestionsFromIndex(
-		'prefixIndex',
-		'prefix',
-		'word',
-		prefix,
-		lang
-	);
-
-	for (const item of standardSuggestions) {
-		const key = `${item.word}_${item.lang}`;
-		suggestionsMap.set(key, item);
-	}
-
-	// Convert Map values to array
-	return Array.from(suggestionsMap.values());
+	const sortKey = (item: Suggestion) => (item.ascii ?? item.word).toLowerCase();
+	return Array.from(suggestionsMap.values()).sort((a, b) => {
+		const [keyA, keyB] = [sortKey(a), sortKey(b)];
+		return keyA < keyB ? -1 : keyA > keyB ? 1 : 0;
+	});
 }
 
 /**

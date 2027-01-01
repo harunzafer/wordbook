@@ -1,6 +1,6 @@
 # Post-Deployment Verification and Monitoring
 
-**Status:** Not Started
+**Status:** In Progress
 **Story:** 009-DEPLOY
 
 ## Overview
@@ -13,12 +13,13 @@ Verify production deployment works correctly and set up monitoring.
 - Monitor for errors
 
 ## Acceptance Criteria
-- [ ] All pages accessible on wordbook.ca
+- [x] All pages accessible on wordbook.ca
 - [ ] Word lookup works in production
 - [ ] All language pairs functional
-- [ ] Analytics showing data
+- [x] Analytics showing data
 - [ ] No production errors in Vercel logs
 - [ ] Performance acceptable (Lighthouse check)
+- [ ] Browser check: navigation links, UI language switching, mobile view, no console errors (from 008-TESTING-01; passed on a local production build, repeat in production)
 
 ## Technical Notes
 - Test thoroughly on production
@@ -31,3 +32,9 @@ Verify production deployment works correctly and set up monitoring.
 
 ## Dependencies
 - Task 030 (deployment)
+
+## Notes
+Checked 2026-12-31:
+- Lowercase German nouns (`/de-en/buch`) fail in production until the lookup fix is deployed.
+- Logs show `prefixAsciiIndex` errors on every suggestion request until the suggest fix is deployed.
+- Logs also show a few `ProvisionedThroughputExceededException` errors: the table and both indexes are provisioned at 1 read unit each.

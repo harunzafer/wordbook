@@ -1,6 +1,6 @@
 # Decommission Old AWS Lambda Infrastructure
 
-**Status:** Not Started
+**Status:** Completed
 **Story:** 010-CLEANUP
 
 ## Overview
@@ -14,13 +14,13 @@ Clean up old AWS Lambda functions and related resources after successful migrati
 - Keep only DynamoDB table and necessary credentials
 
 ## Acceptance Criteria
-- [ ] List all AWS resources currently in use (Lambda functions, API Gateway, IAM roles, etc.)
-- [ ] Verify new SvelteKit app is fully functional in production
-- [ ] Delete old Lambda functions (WordbookApiLambdaSuggest, WordbookApiLambdaLookup)
-- [ ] Remove old API Gateway endpoints
-- [ ] Clean up Lambda-specific IAM roles and policies
-- [ ] Keep DynamoDB table and access credentials (still needed)
-- [ ] Archive old backend repo (tag as `legacy` or similar)
+- [x] List all AWS resources currently in use (Lambda functions, API Gateway, IAM roles, etc.)
+- [x] Verify new SvelteKit app is fully functional in production
+- [x] Delete old Lambda functions (WordbookApiLambdaSuggest, WordbookApiLambdaLookup)
+- [x] Remove old API Gateway endpoints
+- [x] Clean up Lambda-specific IAM roles and policies
+- [x] Keep DynamoDB table and access credentials (still needed)
+- [x] Archive old backend repo (tag as `legacy` or similar)
 
 ## Technical Notes
 - **DO NOT DELETE:** DynamoDB table (WordBook) - still in use

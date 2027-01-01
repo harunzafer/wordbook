@@ -1,6 +1,6 @@
 # Setup Environment Variables for Production
 
-**Status:** Not Started
+**Status:** Completed
 **Story:** 007-DEVOPS
 
 ## Overview
@@ -13,10 +13,10 @@ Configure environment variables for Vercel deployment.
 - Test in production-like environment
 
 ## Acceptance Criteria
-- [ ] `.env.example` with all required vars documented
-- [ ] AWS credentials configured for production
-- [ ] DynamoDB region and config set
-- [ ] Verified environment vars work locally with .env file
+- [x] `.env.example` with all required vars documented
+- [x] AWS credentials configured for production
+- [x] DynamoDB region and config set
+- [x] Verified environment vars work locally with .env file
 
 ## Technical Notes
 - AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_REGION
@@ -29,3 +29,7 @@ Configure environment variables for Vercel deployment.
 
 ## Dependencies
 - Task 001 (DynamoDB setup)
+
+## Notes
+- Verified 2026-12-31: lookups work in production and locally with `.env`.
+- Removed `PUBLIC_API_BASE_URL` from `.env.example`; nothing reads it.

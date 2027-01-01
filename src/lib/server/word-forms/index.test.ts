@@ -33,6 +33,9 @@ test.each([
 	// Less common, but still everyday words
 	['kitaplarımız', 'kitap'],
 	['evlerimizde', 'ev'],
+	// A short or rare word ("azı", molar) does not take the forms of a common one
+	['azından', 'az'],
+	['açacağını', 'açmak'],
 	// Negative verbs
 	['gelmiyor', 'gelmek'],
 	// Turkish capitals: I is ı, and İ is i
@@ -52,6 +55,9 @@ test('finds forms typed without accents', async () => {
 test.each([
 	// "how many", not a form of "kaçmak" (to escape)
 	'kaç',
+	// "obliged" and "over time", with an entry of their own
+	'zorunda',
+	'zamanla',
 	// "research" and "payment", though they look like "don't research" and "don't pay"
 	'araştırma',
 	'ödeme',

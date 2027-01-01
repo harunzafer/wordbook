@@ -8,7 +8,7 @@
 	translated={false}
 />
 
-<div class="prose max-w-4xl mx-auto">
+<div class="prose max-w-4xl mx-auto" lang="en">
 	<h1>Terms of Use</h1>
 
 	<p>

@@ -8,8 +8,8 @@
 	translated={false}
 />
 
-<div class="prose max-w-4xl mx-auto">
-	<h2>Welcome to Wordbook</h2>
+<div class="prose max-w-4xl mx-auto" lang="en">
+	<h1>Welcome to Wordbook</h1>
 
 	<p>
 		Wordbook is your go-to online dictionary for English learners. We understand that language

@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { LANGUAGE_NAMES, TRANSLATION_LANGUAGES, type TranslationLanguage, NO_LANGUAGE_SELECTED } from '$lib/types/language';
 	import { Globe } from 'lucide-svelte';
+	import { getLanguageName } from '$lib/utils/language-names';
+	import * as m from '$lib/paraglide/messages.js';
 
 	interface Props {
 		value: TranslationLanguage | typeof NO_LANGUAGE_SELECTED;
@@ -20,6 +22,25 @@
 		}
 	}
 
+	const label = $derived(
+		value === NO_LANGUAGE_SELECTED
+			? m.tooltip_select_language()
+			: m.aria_translation_language({ language: getLanguageName(value) })
+	);
+
+	function closeOnOutsideClick(e: MouseEvent) {
+		if (detailsElement?.open && !detailsElement.contains(e.target as Node)) {
+			detailsElement.open = false;
+		}
+	}
+
+	function closeOnEscape(e: KeyboardEvent) {
+		if (e.key === 'Escape' && detailsElement?.open) {
+			detailsElement.open = false;
+			detailsElement.querySelector('summary')?.focus();
+		}
+	}
+
 	// Watch for dropdown close events
 	$effect(() => {
 		if (!detailsElement) return;
@@ -36,12 +57,16 @@
 	});
 </script>
 
+<svelte:window onclick={closeOnOutsideClick} onkeydown={closeOnEscape} />
+
 <div class="relative">
 	<details class="dropdown dropdown-end" bind:this={detailsElement}>
 		<summary
 			class={compact
 				? "btn btn-ghost btn-sm gap-1 min-w-fit pr-0 pl-1"
 				: "btn btn-bordered btn-sm gap-1 min-w-fit px-3"}
+			aria-label={label}
+			title={label}
 			onclick={() => onclick?.()}
 		>
 			{#if value === NO_LANGUAGE_SELECTED}
@@ -58,6 +83,9 @@
 				<li>
 					<button
 						type="button"
+						lang={lang}
+						class={{ 'menu-active': lang === value }}
+						aria-current={lang === value ? 'true' : undefined}
 						onclick={(e) => {
 							handleLanguageChange(lang);
 							e.currentTarget.closest('details')?.removeAttribute('open');

@@ -9,7 +9,7 @@
 <div class="hero min-h-[60vh] pb-96">
 	<div class="hero-content text-center">
 		<div class="max-w-md w-full">
-			<h1 class="text-5xl font-bold">{m.home_welcome()}</h1>
+			<h1 class="text-4xl font-bold sm:text-5xl">{m.home_welcome()}</h1>
 			<p class="py-6">
 				{m.home_description()}
 			</p>

@@ -35,14 +35,14 @@
 				<tbody>
 					{#each translations?.translations ?? [] as translation, i (i)}
 						<tr class="border-t">
-							<td class="text-left px-3">
+							<td class="text-left px-3" lang={fromLang}>
 								{translations?.word}
-								<span class="badge badge-sm badge-outline ml-2">{translation.type}</span>
+								<span class="badge badge-sm badge-outline ml-2" lang="en">{translation.type}</span>
 							</td>
-							<td class="text-right px-3">{translation.translation}</td>
+							<td class="text-right px-3" lang={toLang}>{translation.translation}</td>
 						</tr>
 						<tr>
-							<td colspan="2" class="px-3">
+							<td colspan="2" class="px-3" lang="en">
 								<p class="mb-1 text-sm">{translation.description}</p>
 								<p class="italic text-sm opacity-70">{translation.example}</p>
 							</td>
@@ -53,7 +53,7 @@
 		</div>
 	</div>
 {:else if showEmptyMessage}
-	<div class="alert alert-info alert-soft">
+	<div class="alert alert-info alert-soft text-base-content">
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
 			fill="none"

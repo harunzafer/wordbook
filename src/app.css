@@ -4,3 +4,10 @@
 @plugin "daisyui" {
 	themes: light --default, dark --prefersdark;
 }
+
+/* The default text on primary in the dark theme is just below the WCAG AA contrast of 4.5:1 */
+@plugin "daisyui/theme" {
+	name: 'dark';
+	prefersdark: true;
+	--color-primary-content: oklch(100% 0 0);
+}

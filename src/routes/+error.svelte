@@ -35,8 +35,8 @@
 <div class="hero min-h-[60vh]">
 	<div class="hero-content text-center">
 		<div class="max-w-md">
-			<h1 class="text-8xl font-bold text-error">{$page.status}</h1>
-			<h2 class="text-3xl font-bold mt-4">{errorTitle}</h2>
+			<p class="text-8xl font-bold text-primary">{$page.status}</p>
+			<h1 class="text-3xl font-bold mt-4">{errorTitle}</h1>
 			<p class="py-6 text-base-content/70">{errorMessage}</p>
 			<div class="flex gap-4 justify-center">
 				<button class="btn btn-primary" onclick={goBack}>{m.error_go_back()}</button>

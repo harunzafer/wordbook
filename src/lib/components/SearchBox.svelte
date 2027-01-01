@@ -63,36 +63,40 @@
 		disabled={preferences.language === NO_LANGUAGE_SELECTED}
 	>
 		{#snippet languageSelector()}
-			<LanguageSelector
-				bind:value={preferences.language}
-				onchange={hideTooltip}
-				onclick={hideTooltip}
-				onclose={showTooltipIfNeeded}
-				compact={true}
-			/>
+			<div class="relative">
+				<LanguageSelector
+					bind:value={preferences.language}
+					onchange={hideTooltip}
+					onclick={hideTooltip}
+					onclose={showTooltipIfNeeded}
+					compact={true}
+				/>
+				{#if tooltipVisible}
+					<!-- Tooltip arrow, placed here so it always points at the language button -->
+					<div
+						class="absolute top-full left-1/2 mt-2 h-0 w-0 -translate-x-1/2 border-r-8 border-b-8 border-l-8 border-r-transparent border-b-primary border-l-transparent"
+					></div>
+				{/if}
+			</div>
 		{/snippet}
 	</AutoComplete>
 
 	{#if tooltipVisible}
 		<div
-			class="absolute top-full mt-3 right-25 bg-primary text-primary-content px-4 py-2 rounded-lg shadow-lg z-2 whitespace-nowrap opacity-90"
-			role="tooltip"
+			class="absolute top-full mt-3 right-0 sm:right-25 w-max max-w-full sm:max-w-none bg-primary text-primary-content px-4 py-2 rounded-lg shadow-lg z-2"
+			role="status"
 		>
 			<div class="flex items-center gap-2">
 				<span>👆 {m.tooltip_select_language()}</span>
 				<button
 					type="button"
-					class="btn btn-ghost btn-xs btn-circle"
+					class="btn btn-ghost btn-xs btn-circle text-primary-content hover:text-base-content"
 					onclick={hideTooltip}
 					aria-label={m.aria_close_tooltip()}
 				>
 					✕
 				</button>
 			</div>
-			<!-- Arrow pointing up -->
-			<div
-				class="absolute bottom-full right-12 w-0 h-0 border-l-8 border-r-8 border-b-8 border-l-transparent border-r-transparent border-b-primary opacity-90"
-			></div>
 		</div>
 	{/if}
 </div>

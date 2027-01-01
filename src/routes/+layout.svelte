@@ -29,8 +29,8 @@
 
 	<footer class="footer footer-center bg-base-200 p-10 text-base-content">
 		<div class="flex flex-wrap items-center justify-between gap-4 w-full max-w-6xl">
-			<p class="text-sm">&copy; 2025 Wordbook. All rights reserved.</p>
-			<div class="flex gap-4">
+			<p class="text-sm">&copy; {new Date().getFullYear()} Wordbook. All rights reserved.</p>
+			<div class="flex flex-wrap justify-center gap-x-4 gap-y-2">
 				<a href={localizeHref('/privacy')} class="link link-hover text-sm">{m.footer_privacy()}</a>
 				<a href={localizeHref('/terms')} class="link link-hover text-sm">{m.footer_terms()}</a>
 			</div>

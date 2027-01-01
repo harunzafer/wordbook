@@ -53,7 +53,9 @@
 			<li>
 				<button
 					type="button"
-					class:active={locale === getLocale()}
+					class={{ 'menu-active': locale === getLocale() }}
+					aria-current={locale === getLocale() ? 'true' : undefined}
+					lang={locale}
 					onclick={() => handleLocaleChange(locale)}
 				>
 					<span class="fi fi-{LOCALE_TO_FLAG[locale]}"></span>

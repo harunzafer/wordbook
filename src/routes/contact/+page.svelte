@@ -8,8 +8,8 @@
 	translated={false}
 />
 
-<div class="prose max-w-4xl mx-auto">
-	<h2>Get in Touch</h2>
+<div class="prose max-w-4xl mx-auto" lang="en">
+	<h1>Get in Touch</h1>
 	<p>
 		Thank you for your interest in Wordbook! If you have any questions, suggestions, or feedback,
 		please feel free to reach out to us at <span

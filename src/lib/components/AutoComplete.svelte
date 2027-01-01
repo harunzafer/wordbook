@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Keyboard from './Keyboard.svelte';
+	import type { Snippet } from 'svelte';
 	import type { Language } from '$lib/types/language';
 	import * as m from '$lib/paraglide/messages.js';
 
@@ -7,7 +8,7 @@
 		placeholder?: string;
 		lang?: string;
 		onsubmit?: (word: string, lang: string) => void;
-		languageSelector?: any;
+		languageSelector?: Snippet;
 		disabled?: boolean;
 	}
 
@@ -18,6 +19,9 @@
 		languageSelector,
 		disabled = false
 	}: Props = $props();
+
+	const listId = $props.id();
+	const optionId = (index: number) => `${listId}-option-${index}`;
 
 	let inputValue = $state('');
 	let inputElement: HTMLInputElement;
@@ -51,7 +55,9 @@
 			if (response.ok) {
 				const data = await response.json();
 				// API returns array directly, not wrapped in object
-				suggestions = Array.isArray(data) ? data : [];
+				// Don't open the list if the user has already moved on
+				const isFocused = document.activeElement === inputElement;
+				suggestions = isFocused && Array.isArray(data) ? data : [];
 				highlightIndex = null;
 			}
 		} catch (error) {
@@ -143,7 +149,7 @@
 <div class="relative w-full">
 	<form class="relative" onsubmit={handleSubmit} autocomplete="off">
 		<div class="flex w-full gap-0">
-			<label
+			<div
 				class="input-bordered input flex flex-1 items-center gap-0.5 rounded-r-none pr-1 focus-within:border-primary focus-within:outline-none"
 			>
 				<input
@@ -153,8 +159,15 @@
 					class="grow focus:outline-none"
 					{placeholder}
 					autocomplete="off"
+					role="combobox"
+					aria-label={placeholder}
+					aria-autocomplete="list"
+					aria-expanded={suggestions.length > 0}
+					aria-controls={listId}
+					aria-activedescendant={highlightIndex !== null ? optionId(highlightIndex) : undefined}
 					oninput={handleInput}
 					onkeydown={handleKeydown}
+					onblur={clearSuggestions}
 				/>
 
 				{#if isLoading}
@@ -168,49 +181,44 @@
 
 				<!-- Show keyboard for user's selected language (for special characters) -->
 				<Keyboard lang={lang as Language} oncharacterclick={handleCharacterClick} />
-			</label>
+			</div>
 
 			<button type="submit" class="btn rounded-l-none btn-primary" {disabled}>{m.translate_button()}</button>
 		</div>
 	</form>
 
 	{#if suggestions.length > 0}
+		<!-- Focus stays in the input, which handles the keyboard for the whole list -->
 		<ul
+			id={listId}
+			role="listbox"
+			tabindex="-1"
+			onmousedown={(e) => e.preventDefault()}
+			aria-label={m.aria_suggestions()}
 			class="dropdown-content menu absolute top-full z-50 mt-2 max-h-90 w-full flex-col overflow-y-auto rounded-box bg-base-100 p-2 shadow"
 		>
-			{#each suggestions.slice(0, MAX_SUGGESTIONS) as suggestion, i}
-				<li>
-					<a
-						href="#"
-						class:active={i === highlightIndex}
-						onclick={(e) => {
-							e.preventDefault();
-							selectSuggestion(suggestion);
-						}}
-						onmouseenter={() => (highlightIndex = i)}
-					>
-						<span class="inline-flex w-full items-center gap-2">
-							<span class="flex-1 font-semibold">
-								{suggestion.word.slice(0, inputValue.length)}<span class="font-normal opacity-60"
-									>{suggestion.word.slice(inputValue.length)}</span
-								>
-							</span>
-							<span class="badge badge-outline badge-sm opacity-60"
-								>{suggestion.lang.toUpperCase()}</span
+			{#each suggestions.slice(0, MAX_SUGGESTIONS) as suggestion, i (`${suggestion.word}_${suggestion.lang}`)}
+				<!-- svelte-ignore a11y_click_events_have_key_events -->
+				<li
+					id={optionId(i)}
+					role="option"
+					tabindex="-1"
+					aria-selected={i === highlightIndex}
+					onclick={() => selectSuggestion(suggestion)}
+					onmouseenter={() => (highlightIndex = i)}
+				>
+					<div class={['flex w-full items-center gap-2', { 'menu-active': i === highlightIndex }]}>
+						<span class="flex-1 font-semibold" lang={suggestion.lang}>
+							{suggestion.word.slice(0, inputValue.length)}<span class="font-normal opacity-80"
+								>{suggestion.word.slice(inputValue.length)}</span
 							>
 						</span>
-					</a>
+						<span class="badge badge-outline badge-sm opacity-80"
+							>{suggestion.lang.toUpperCase()}</span
+						>
+					</div>
 				</li>
 			{/each}
 		</ul>
 	{/if}
 </div>
-
-<svelte:window
-	onclick={(e) => {
-		const target = e.target as HTMLElement;
-		if (!target.closest('form')) {
-			clearSuggestions();
-		}
-	}}
-/>

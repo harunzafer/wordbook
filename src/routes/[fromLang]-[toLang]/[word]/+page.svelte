@@ -25,6 +25,7 @@
 		`${getLanguageName(from)} → ${getLanguageName(to)}`;
 
 	const languagePair = $derived(pairName(data.fromLang, data.toLang));
+	const reverseWord = $derived(data.reverse?.form ?? data.reverse?.word ?? '');
 	const reverseSummary = $derived(summarize(data.reverse));
 	const title = $derived(`${data.word}: ${languagePair} - Wordbook`);
 	const description = $derived.by(() => {
@@ -52,20 +53,25 @@
 		{#if showSkeleton.current}
 			<TranslationSkeleton />
 		{:else}
-			{#if data.reverse && reverseSummary}
+			{#if reverseSummary}
 				<p class="mb-6">
 					{m.see_also()}:
 					<a
 						class="link"
 						href={localizeHref(
-							`/${data.toLang}-${data.fromLang}/${encodeURIComponent(data.reverse.word)}`
+							`/${data.toLang}-${data.fromLang}/${encodeURIComponent(reverseWord)}`
 						)}
-						><span lang={data.toLang}>{data.reverse.word}</span> ({pairName(
+						><span lang={data.toLang}>{reverseWord}</span> ({pairName(
 							data.toLang,
 							data.fromLang
 						)})</a
 					>
 					<span lang={data.fromLang}>{reverseSummary}</span>
+				</p>
+			{/if}
+			{#if data.translations?.form}
+				<p class="mb-6" lang={data.fromLang}>
+					{data.translations.form} → <strong>{data.translations.word}</strong>
 				</p>
 			{/if}
 			<TranslationTable

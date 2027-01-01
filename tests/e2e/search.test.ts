@@ -143,3 +143,48 @@ test.describe('in German', () => {
 		await expect(page.getByRole('table')).toContainText('book');
 	});
 });
+
+test.describe('in Turkish', () => {
+	test.use({ locale: 'tr-TR' });
+
+	test('leads forms of a word to its entry', async ({ page, open, search }) => {
+		await open('/tr');
+		const searches = [
+			{ typed: 'kitapları', form: 'kitapları', word: 'kitap', translation: 'book' },
+			{ typed: 'GÜNLERİ', form: 'günleri', word: 'gün', translation: 'day' },
+			// Without accents
+			{ typed: 'kitaplari', form: 'kitapları', word: 'kitap', translation: 'book' }
+		];
+		for (const { typed, form, word, translation } of searches) {
+			await search.fill(typed);
+			await search.press('Enter');
+			await expect(page).toHaveURL(`/tr/tr-en/${encodeURIComponent(form)}`);
+			await expect(page.getByText(`${form} → ${word}`)).toBeVisible();
+			await expect(page.getByRole('table')).toContainText(translation);
+		}
+	});
+
+	test('leads a form to its entry even if the form has one, but not a name', async ({
+		page,
+		open
+	}) => {
+		// "günler" (days) has an entry with a strange translation
+		await open('/tr/tr-en/günler');
+		await expect(page.getByText('günler → gün')).toBeVisible();
+		await expect(page.getByRole('table')).toContainText('day');
+		await expect(page.getByRole('table')).not.toContainText('dies');
+
+		await open('/tr/tr-en/verdi');
+		await expect(page.getByText('verdi → vermek')).toBeVisible();
+
+		await open('/tr/tr-en/Verdi');
+		await expect(page.getByRole('table')).toContainText('verdi');
+		await expect(page.getByText('→ vermek')).toHaveCount(0);
+	});
+
+	test('does not call a word a form of itself', async ({ page, open }) => {
+		await open('/tr/tr-en/kitap');
+		await expect(page.getByRole('table')).toContainText('book');
+		await expect(page.getByText('kitap →')).toHaveCount(0);
+	});
+});

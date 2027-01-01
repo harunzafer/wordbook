@@ -4,6 +4,7 @@ import { BatchGetCommand, GetCommand, QueryCommand } from '@aws-sdk/lib-dynamodb
 import { dynamoDbClient, WORDBOOK_TABLE_NAME } from '$lib/server/db/dynamodb';
 import { ASCII_PREFIX_INDEX } from '$lib/server/suggest';
 import { rankTranslations, type EnglishWordInfo } from '$lib/server/translations';
+import { findEntryOfForm, findEntryOfPlainForm } from '$lib/server/word-forms';
 import { spellingsToTry } from '$lib/utils/text';
 import type {
 	LookupRequest,
@@ -106,23 +107,46 @@ function transformWord(
 	};
 }
 
+type WordItem = EnglishWordItem | NonEnglishWordItem;
+
+async function getWord(word: string, lang: string): Promise<WordItem | null> {
+	const { Item } = await dynamoDbClient.send(
+		new GetCommand({ TableName: WORDBOOK_TABLE_NAME, Key: { word, lang } })
+	);
+	return (Item as WordItem) ?? null;
+}
+
 /**
- * Find a word regardless of the casing it was typed in, and without its accents if needed
+ * Find a word regardless of the casing it was typed in. Forms of a word lead to its entry
+ * ("geliyorum" -> "gelmek"), and accents can be left out ("ecole" -> "école").
  */
 async function findWord(
 	word: string,
 	lang: string
-): Promise<EnglishWordItem | NonEnglishWordItem | null> {
-	for (const candidate of spellingsToTry(word)) {
-		const { Item } = await dynamoDbClient.send(
-			new GetCommand({ TableName: WORDBOOK_TABLE_NAME, Key: { word: candidate, lang } })
-		);
-		if (Item) {
-			return Item as EnglishWordItem | NonEnglishWordItem;
-		}
-	}
+): Promise<{ item: WordItem; form?: string } | null> {
+	// A name as typed comes before a form with the same letters: "Verdi" and "verdi" (gave)
+	const hasCapitals = word !== word.toLocaleLowerCase(lang);
+	const name = hasCapitals && (await getWord(word, lang));
+	if (name) return { item: name };
 
-	return lang === 'en' ? null : findWordWithoutAccents(word, lang);
+	const byForm = await findByForm(await findEntryOfForm(word, lang), lang);
+	if (byForm) return byForm;
+
+	for (const candidate of spellingsToTry(word, lang)) {
+		const item = await getWord(candidate, lang);
+		if (item) return { item };
+	}
+	if (lang === 'en') return null;
+
+	return (
+		(await findWordWithoutAccents(word, lang)) ??
+		(await findByForm(await findEntryOfPlainForm(word, lang), lang))
+	);
+}
+
+async function findByForm(found: { form: string; entry: string } | undefined, lang: string) {
+	const item = found && (await getWord(found.entry, lang));
+	return item ? { item, form: found.form } : null;
 }
 
 /**
@@ -131,9 +155,9 @@ async function findWord(
 async function findWordWithoutAccents(
 	word: string,
 	lang: string
-): Promise<NonEnglishWordItem | null> {
+): Promise<{ item: NonEnglishWordItem } | null> {
 	const results = await Promise.all(
-		spellingsToTry(word).map((candidate) =>
+		spellingsToTry(word, lang).map((candidate) =>
 			dynamoDbClient.send(
 				new QueryCommand({
 					TableName: WORDBOOK_TABLE_NAME,
@@ -156,7 +180,8 @@ async function findWordWithoutAccents(
 	);
 	const found = results.flatMap(({ Items }) => (Items ?? []) as NonEnglishWordItem[]);
 
-	return found.sort((a, b) => (b.frequency ?? -1) - (a.frequency ?? -1))[0] ?? null;
+	const [item] = found.sort((a, b) => (b.frequency ?? -1) - (a.frequency ?? -1));
+	return item ? { item } : null;
 }
 
 /**
@@ -211,18 +236,19 @@ export const POST: RequestHandler = async ({ request }) => {
 
 		const { word, from_lang, to_lang } = data;
 
-		const item = await findWord(word, from_lang);
+		const found = await findWord(word, from_lang);
 
 		// Check if word was found
-		if (!item) {
+		if (!found) {
 			return json({ statusCode: 404, message: 'Word not found' }, { status: 404 });
 		}
 
 		// Transform and return the word
+		const { item, form } = found;
 		const ranked = 'translations' in item ? await withRankedTranslations(item) : item;
 		const wordData = transformWord(ranked, from_lang as Language, to_lang as Language);
 
-		return json(wordData as LookupResponse);
+		return json({ ...wordData, form } satisfies LookupResponse);
 	} catch (error) {
 		console.error('Lookup API error:', error);
 		return json(

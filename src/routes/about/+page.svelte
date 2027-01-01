@@ -53,4 +53,13 @@
 		under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. We converted
 		the word counts to frequency scores.
 	</p>
+
+	<p>
+		Forms of Turkish words lead to their dictionary entry using data from
+		<a href="https://en.wiktionary.org/">Wiktionary</a>, extracted by
+		<a href="https://kaikki.org/">kaikki.org</a> and licensed under
+		<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and from
+		<a href="https://github.com/harunzafer/resha-turkish-stemmer">Resha Turkish Stemmer</a>. We kept
+		only common forms.
+	</p>
 </div>

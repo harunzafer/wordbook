@@ -30,3 +30,7 @@ project.inlang/project_id
 
 # Local copy of the dictionary and word frequency lists
 /scripts/data/
+
+# Test output
+/test-results/
+/playwright-report/

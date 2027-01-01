@@ -6,6 +6,15 @@ export function capitalize(text: string): string {
 }
 
 /**
+ * Spellings to try when looking up a word, in order: as typed, lowercase, capitalized
+ * Dictionary keys keep their original casing (German nouns, proper names).
+ */
+export function spellingsToTry(word: string): string[] {
+	const lower = word.toLowerCase();
+	return [...new Set([word, lower, capitalize(lower)])];
+}
+
+/**
  * Remove a trailing slash from a path, except for the root ("/fr/" -> "/fr")
  * SvelteKit redirects to this form, so links meant for crawlers should use it directly.
  */

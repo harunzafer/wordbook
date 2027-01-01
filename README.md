@@ -43,6 +43,19 @@ An online dictionary platform for English learners with multilingual support. Bu
 
    The app will be available at `http://localhost:5173`
 
+## Tests
+
+```sh
+npm test            # everything
+npm run test:unit   # logic only, takes seconds
+npm run test:e2e    # the built site in a real browser
+```
+
+The browser tests need Chromium once: `npx playwright install chromium`. They run against a fake
+DynamoDB with a few sample words (`tests/e2e/words.json`), so they need no AWS key.
+
+GitHub runs all of them on pull requests and on `main`, and only deploys if they pass.
+
 ## API Documentation
 
 ### Word Lookup

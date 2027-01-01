@@ -74,6 +74,7 @@
 				{#if tooltipVisible}
 					<!-- Tooltip arrow, placed here so it always points at the language button -->
 					<div
+						data-testid="tooltip-arrow"
 						class="absolute top-full left-1/2 mt-2 h-0 w-0 -translate-x-1/2 border-r-8 border-b-8 border-l-8 border-r-transparent border-b-primary border-l-transparent"
 					></div>
 				{/if}

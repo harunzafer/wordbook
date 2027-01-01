@@ -1,0 +1,875 @@
+[
+	{
+		"ascii": { "S": "Buch" },
+		"asciiPrefix": { "S": "buc" },
+		"frequency": { "N": "5.09" },
+		"lang": { "S": "de" },
+		"prefix": { "S": "buc" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I bought a new book to read on my vacation." },
+						"type": { "S": "noun" },
+						"word": { "S": "book" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "A book or other collection of financial accounts" },
+						"example": { "S": "She kept the company's accounts in a ledger." },
+						"type": { "S": "noun" },
+						"word": { "S": "ledger" }
+					}
+				}
+			]
+		},
+		"word": { "S": "Buch" }
+	},
+	{
+		"ascii": { "S": "Bucher" },
+		"asciiPrefix": { "S": "buc" },
+		"frequency": { "N": "4.66" },
+		"lang": { "S": "de" },
+		"prefix": { "S": "büc" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I love reading books in my free time." },
+						"type": { "S": "noun" },
+						"word": { "S": "books" }
+					}
+				}
+			]
+		},
+		"word": { "S": "Bücher" }
+	},
+	{
+		"ascii": { "S": "Tag" },
+		"asciiPrefix": { "S": "tag" },
+		"frequency": { "N": "5.82" },
+		"lang": { "S": "de" },
+		"prefix": { "S": "tag" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "A period of time lasting approximately 24 hours" },
+						"example": { "S": "I usually work eight hours a day." },
+						"type": { "S": "noun" },
+						"word": { "S": "day" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "The time between sunrise and sunset during which there is daylight"
+						},
+						"example": { "S": "The longest day of the year is the summer solstice." },
+						"type": { "S": "noun" },
+						"word": { "S": "day" }
+					}
+				}
+			]
+		},
+		"word": { "S": "Tag" }
+	},
+	{
+		"ascii": { "S": "buchen" },
+		"asciiPrefix": { "S": "buc" },
+		"frequency": { "N": "3.58" },
+		"lang": { "S": "de" },
+		"prefix": { "S": "buc" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "To reserve accommodations, a place, or service" },
+						"example": { "S": "We need to book a hotel for our trip." },
+						"type": { "S": "verb" },
+						"word": { "S": "book" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "To reserve or arrange for something, such as a table or seat, in advance"
+						},
+						"example": { "S": "I would like to book a table for two at 7 pm." },
+						"type": { "S": "verb" },
+						"word": { "S": "books" }
+					}
+				}
+			]
+		},
+		"word": { "S": "buchen" }
+	},
+	{
+		"ascii": { "S": "buchstablich" },
+		"asciiPrefix": { "S": "buc" },
+		"frequency": { "N": "3.9" },
+		"lang": { "S": "de" },
+		"prefix": { "S": "buc" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "Relating to or typical of scholars or scholarship" },
+						"example": { "S": "His bookish knowledge is extensive." },
+						"type": { "S": "adjective" },
+						"word": { "S": "bookish" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "Exaggerated or used for emphasis" },
+						"example": { "S": "Her literal translation of the poem was criticized." },
+						"type": { "S": "adjective" },
+						"word": { "S": "literal" }
+					}
+				}
+			]
+		},
+		"word": { "S": "buchstäblich" }
+	},
+	{
+		"frequency": { "N": "1.97" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "A collection of things, typically money or valuables" },
+						"sample_sentence": { "S": "He stole the whole boodle." },
+						"translations_de": { "L": [{ "S": "Beute" }] },
+						"translations_es": { "L": [{ "S": "botín" }] },
+						"translations_fr": { "L": [{ "S": "butin" }] },
+						"translations_it": { "L": [{ "S": "bottino" }] },
+						"translations_pl": { "L": [{ "S": "dobra" }] },
+						"translations_pt": { "L": [{ "S": "grana" }] },
+						"translations_tr": { "L": [{ "S": "servet" }] },
+						"type": { "S": "noun" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "Unlawful gain or payoff gained by corruption" },
+						"sample_sentence": { "S": "The politician was found guilty of taking a boodle." },
+						"translations_de": { "L": [{ "S": "Schmiergeld" }] },
+						"translations_es": { "L": [{ "S": "soborno" }] },
+						"translations_fr": { "L": [{ "S": "pot-de-vin" }] },
+						"translations_it": { "L": [{ "S": "mazzetta" }] },
+						"translations_pl": { "L": [{ "S": "łapówka" }] },
+						"translations_pt": { "L": [{ "S": "propina" }] },
+						"translations_tr": { "L": [{ "S": "rüşvet" }] },
+						"type": { "S": "noun" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "boo" },
+		"word": { "S": "boodle" }
+	},
+	{
+		"frequency": { "N": "5.19" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"sample_sentence": { "S": "I bought a new book to read on my vacation." },
+						"translations_de": { "L": [{ "S": "Buch" }] },
+						"translations_es": { "L": [{ "S": "libro" }] },
+						"translations_fr": { "L": [{ "S": "livre" }] },
+						"translations_it": { "L": [{ "S": "libro" }] },
+						"translations_pl": { "L": [{ "S": "książka" }] },
+						"translations_pt": { "L": [{ "S": "livro" }] },
+						"translations_tr": { "L": [{ "S": "kitap" }] },
+						"type": { "S": "noun" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "To reserve accommodations, a place, or service" },
+						"sample_sentence": { "S": "We need to book a hotel for our trip." },
+						"translations_de": { "L": [{ "S": "buchen" }] },
+						"translations_es": { "L": [{ "S": "reservar" }] },
+						"translations_fr": { "L": [{ "S": "réserver" }] },
+						"translations_it": { "L": [{ "S": "prenotare" }] },
+						"translations_pl": { "L": [{ "S": "zarezerwować" }] },
+						"translations_pt": { "L": [{ "S": "reservar" }] },
+						"translations_tr": { "L": [{ "S": "rezervasyon yapmak" }] },
+						"type": { "S": "verb" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "boo" },
+		"word": { "S": "book" }
+	},
+	{
+		"frequency": { "N": "4.78" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"sample_sentence": { "S": "I love reading books in my free time." },
+						"translations_de": { "L": [{ "S": "Bücher" }] },
+						"translations_es": { "L": [{ "S": "libros" }] },
+						"translations_fr": { "L": [{ "S": "livres" }] },
+						"translations_it": { "L": [{ "S": "libri" }] },
+						"translations_pl": { "L": [{ "S": "książki" }] },
+						"translations_pt": { "L": [{ "S": "livros" }] },
+						"translations_tr": { "L": [{ "S": "kitaplar" }] },
+						"type": { "S": "noun" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "To reserve or arrange for something, such as a table or seat, in advance"
+						},
+						"sample_sentence": { "S": "I would like to book a table for two at 7 pm." },
+						"translations_de": { "L": [{ "S": "buchen" }] },
+						"translations_es": { "L": [{ "S": "reservar" }] },
+						"translations_fr": { "L": [{ "S": "réserver" }] },
+						"translations_it": { "L": [{ "S": "prenotare" }] },
+						"translations_pl": { "L": [{ "S": "zarezerwować" }] },
+						"translations_pt": { "L": [{ "S": "reservar" }] },
+						"translations_tr": { "L": [{ "S": "rezervasyon yapmak" }] },
+						"type": { "S": "verb" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "boo" },
+		"word": { "S": "books" }
+	},
+	{
+		"frequency": { "N": "4.21" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A small temporary tent or structure at a fair, market, or exhibition, used for selling goods, providing information, or staging shows"
+						},
+						"sample_sentence": {
+							"S": "I bought some lovely handmade crafts at the craft fair booths."
+						},
+						"translations_de": { "L": [{ "S": "Stand" }, { "S": "Bude" }] },
+						"translations_es": { "L": [{ "S": "caseta" }, { "S": "puesto" }] },
+						"translations_fr": { "L": [{ "S": "kiosque" }, { "S": "stand" }] },
+						"translations_it": { "L": [{ "S": "stand" }, { "S": "casetta" }] },
+						"translations_pl": { "L": [{ "S": "stoisko" }, { "S": "budka" }] },
+						"translations_pt": { "L": [{ "S": "cabine" }, { "S": "banca" }] },
+						"translations_tr": { "L": [{ "S": "kabin" }, { "S": "stand" }] },
+						"type": { "S": "noun" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "A small enclosure or compartment for one person in a public place, e.g. for a telephone or a voting machine"
+						},
+						"sample_sentence": { "S": "I spoke to him through the voting booth." },
+						"translations_de": { "L": [{ "S": "Kabine" }] },
+						"translations_es": { "L": [{ "S": "cabina" }] },
+						"translations_fr": { "L": [{ "S": "cabine" }, { "S": "stance" }] },
+						"translations_it": { "L": [{ "S": "cabina" }] },
+						"translations_pl": { "L": [{ "S": "kabina" }] },
+						"translations_pt": { "L": [{ "S": "cabina" }] },
+						"translations_tr": { "L": [{ "S": "kabin" }] },
+						"type": { "S": "noun" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "boo" },
+		"word": { "S": "booth" }
+	},
+	{
+		"frequency": { "N": "5.92" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "A period of time lasting approximately 24 hours" },
+						"sample_sentence": { "S": "I usually work eight hours a day." },
+						"translations_de": { "L": [{ "S": "Tag" }] },
+						"translations_es": { "L": [{ "S": "día" }] },
+						"translations_fr": { "L": [{ "S": "jour" }] },
+						"translations_it": { "L": [{ "S": "giorno" }] },
+						"translations_pl": { "L": [{ "S": "dzień" }] },
+						"translations_pt": { "L": [{ "S": "dia" }] },
+						"translations_tr": { "L": [{ "S": "gün" }] },
+						"type": { "S": "noun" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "The time between sunrise and sunset during which there is daylight"
+						},
+						"sample_sentence": { "S": "The longest day of the year is the summer solstice." },
+						"translations_de": { "L": [{ "S": "Tag" }] },
+						"translations_es": { "L": [{ "S": "día" }] },
+						"translations_fr": { "L": [{ "S": "jour" }] },
+						"translations_it": { "L": [{ "S": "giorno" }] },
+						"translations_pl": { "L": [{ "S": "dzień" }] },
+						"translations_pt": { "L": [{ "S": "dia" }] },
+						"translations_tr": { "L": [{ "S": "gündüz" }, { "S": "gün" }] },
+						"type": { "S": "noun" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "day" },
+		"word": { "S": "day" }
+	},
+	{
+		"frequency": { "N": "1.39" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A school or educational institution, especially one for higher education"
+						},
+						"sample_sentence": { "S": "The schola offers courses in law and economics." },
+						"translations_de": { "L": [{ "S": "Schule" }] },
+						"translations_es": { "L": [{ "S": "escuela" }] },
+						"translations_fr": { "L": [{ "S": "école" }] },
+						"translations_it": { "L": [{ "S": "scuola" }] },
+						"translations_pl": { "L": [{ "S": "szkoła" }] },
+						"translations_pt": { "L": [{ "S": "escola" }] },
+						"translations_tr": { "L": [{ "S": "okul" }] },
+						"type": { "S": "noun" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "sch" },
+		"word": { "S": "schola" }
+	},
+	{
+		"frequency": { "N": "3.86" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "Funds or grants awarded to students for academic achievement or financial need"
+						},
+						"sample_sentence": { "S": "She was awarded a scholarship to attend the university." },
+						"translations_de": { "L": [{ "S": "Stipendium" }] },
+						"translations_es": { "L": [{ "S": "beca" }, { "S": "estipendio" }] },
+						"translations_fr": { "L": [{ "S": "bourse" }] },
+						"translations_it": { "L": [{ "S": "borsa di studio" }] },
+						"translations_pl": { "L": [{ "S": "stypendium" }] },
+						"translations_pt": { "L": [{ "S": "bolsa de estudos" }] },
+						"translations_tr": { "L": [{ "S": "burs" }] },
+						"type": { "S": "noun" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "Academic study or achievement; learning" },
+						"sample_sentence": {
+							"S": "The school has a strong scholarship program in science and technology."
+						},
+						"translations_de": { "L": [{ "S": "Stipendium" }] },
+						"translations_es": {
+							"L": [{ "S": "erudición" }, { "S": "conocimiento" }, { "S": "cultura" }]
+						},
+						"translations_fr": { "L": [{ "S": "érudition" }] },
+						"translations_it": { "L": [{ "S": "cultura" }, { "S": "erudizione" }] },
+						"translations_pl": { "L": [{ "S": "wiedza" }] },
+						"translations_pt": { "L": [{ "S": "erudição" }, { "S": "conhecimento" }] },
+						"translations_tr": { "L": [{ "S": "bilimsel bilgi" }] },
+						"type": { "S": "noun" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "sch" },
+		"word": { "S": "scholarship" }
+	},
+	{
+		"frequency": { "N": "5.51" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "An institution for educating children" },
+						"sample_sentence": { "S": "My daughter started school last week." },
+						"translations_de": { "L": [{ "S": "Schule" }] },
+						"translations_es": { "L": [{ "S": "escuela" }] },
+						"translations_fr": { "L": [{ "S": "école" }] },
+						"translations_it": { "L": [{ "S": "scuola" }] },
+						"translations_pl": { "L": [{ "S": "szkoła" }] },
+						"translations_pt": { "L": [{ "S": "escola" }] },
+						"translations_tr": { "L": [{ "S": "okul" }] },
+						"type": { "S": "noun" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "A group of fish or sea animals swimming together" },
+						"sample_sentence": { "S": "Look at that school of fish!" },
+						"translations_de": { "L": [{ "S": "Schwarm" }] },
+						"translations_es": { "L": [{ "S": "cardumen" }] },
+						"translations_fr": { "L": [{ "S": "banc" }] },
+						"translations_it": { "L": [{ "S": "bancata" }] },
+						"translations_pl": { "L": [{ "S": "stadka" }] },
+						"translations_pt": { "L": [{ "S": "cardume" }] },
+						"translations_tr": { "L": [{ "S": "sürü" }] },
+						"type": { "S": "noun" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "sch" },
+		"word": { "S": "school" }
+	},
+	{
+		"frequency": { "N": "4.15" },
+		"lang": { "S": "en" },
+		"meanings": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "Institutions where children receive education" },
+						"sample_sentence": { "S": "I went to three different schools as a child." },
+						"translations_de": { "L": [{ "S": "Schulen" }] },
+						"translations_es": { "L": [{ "S": "escuelas" }, { "S": "colegios" }] },
+						"translations_fr": { "L": [{ "S": "écoles" }] },
+						"translations_it": { "L": [{ "S": "scuole" }] },
+						"translations_pl": { "L": [{ "S": "szkoły" }] },
+						"translations_pt": { "L": [{ "S": "escolas" }] },
+						"translations_tr": { "L": [{ "S": "okullar" }] },
+						"type": { "S": "noun" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "To educate or train in a particular skill or discipline" },
+						"sample_sentence": { "S": "I have been schooled in music since I was young." },
+						"translations_de": { "L": [{ "S": "unterrichten" }] },
+						"translations_es": { "L": [{ "S": "educar" }, { "S": "formar" }] },
+						"translations_fr": { "L": [{ "S": "former" }] },
+						"translations_it": { "L": [{ "S": "istruire" }] },
+						"translations_pl": { "L": [{ "S": "uczyć" }] },
+						"translations_pt": { "L": [{ "S": "ensinar" }] },
+						"translations_tr": { "L": [{ "S": "eğitmek" }] },
+						"type": { "S": "verb" }
+					}
+				}
+			]
+		},
+		"prefix": { "S": "sch" },
+		"word": { "S": "schools" }
+	},
+	{
+		"ascii": { "S": "libro" },
+		"asciiPrefix": { "S": "lib" },
+		"frequency": { "N": "5.18" },
+		"lang": { "S": "es" },
+		"prefix": { "S": "lib" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I bought a new book to read on my vacation." },
+						"type": { "S": "noun" },
+						"word": { "S": "book" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "A book or document, especially one of a religious or philosophical nature"
+						},
+						"example": { "S": "The library contains many ancient libers." },
+						"type": { "S": "noun" },
+						"word": { "S": "liber" }
+					}
+				}
+			]
+		},
+		"word": { "S": "libro" }
+	},
+	{
+		"ascii": { "S": "jour" },
+		"asciiPrefix": { "S": "jou" },
+		"frequency": { "N": "5.73" },
+		"lang": { "S": "fr" },
+		"prefix": { "S": "jou" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "A period of time lasting approximately 24 hours" },
+						"example": { "S": "I usually work eight hours a day." },
+						"type": { "S": "noun" },
+						"word": { "S": "day" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "The time between sunrise and sunset during which there is daylight"
+						},
+						"example": { "S": "The longest day of the year is the summer solstice." },
+						"type": { "S": "noun" },
+						"word": { "S": "day" }
+					}
+				}
+			]
+		},
+		"word": { "S": "jour" }
+	},
+	{
+		"ascii": { "S": "livre" },
+		"asciiPrefix": { "S": "liv" },
+		"frequency": { "N": "5.09" },
+		"lang": { "S": "fr" },
+		"prefix": { "S": "liv" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I bought a new book to read on my vacation." },
+						"type": { "S": "noun" },
+						"word": { "S": "book" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "A book or document, especially one of a religious or philosophical nature"
+						},
+						"example": { "S": "The library contains many ancient libers." },
+						"type": { "S": "noun" },
+						"word": { "S": "liber" }
+					}
+				}
+			]
+		},
+		"word": { "S": "livre" }
+	},
+	{
+		"ascii": { "S": "ecole" },
+		"asciiPrefix": { "S": "eco" },
+		"frequency": { "N": "5.32" },
+		"lang": { "S": "fr" },
+		"prefix": { "S": "éco" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A school or educational institution, especially one for higher education"
+						},
+						"example": { "S": "The schola offers courses in law and economics." },
+						"type": { "S": "noun" },
+						"word": { "S": "schola" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "An institution for educating children" },
+						"example": { "S": "My daughter started school last week." },
+						"type": { "S": "noun" },
+						"word": { "S": "school" }
+					}
+				}
+			]
+		},
+		"word": { "S": "école" }
+	},
+	{
+		"ascii": { "S": "ecole maternelle" },
+		"asciiPrefix": { "S": "eco" },
+		"lang": { "S": "fr" },
+		"prefix": { "S": "éco" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A school or class for young children, usually between the ages of two and five"
+						},
+						"example": { "S": "She enrolled her child in a local playschool." },
+						"type": { "S": "noun" },
+						"word": { "S": "playschool" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "A school for very young children, usually between the ages of 2 and 5"
+						},
+						"example": { "S": "I enrolled my daughter in preschool this year." },
+						"type": { "S": "noun" },
+						"word": { "S": "preschool" }
+					}
+				}
+			]
+		},
+		"word": { "S": "école maternelle" }
+	},
+	{
+		"ascii": { "S": "ecoles" },
+		"asciiPrefix": { "S": "eco" },
+		"frequency": { "N": "4.08" },
+		"lang": { "S": "fr" },
+		"prefix": { "S": "éco" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "Institutions where children receive education" },
+						"example": { "S": "I went to three different schools as a child." },
+						"type": { "S": "noun" },
+						"word": { "S": "schools" }
+					}
+				}
+			]
+		},
+		"word": { "S": "écoles" }
+	},
+	{
+		"ascii": { "S": "libro" },
+		"asciiPrefix": { "S": "lib" },
+		"frequency": { "N": "5.18" },
+		"lang": { "S": "it" },
+		"prefix": { "S": "lib" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I bought a new book to read on my vacation." },
+						"type": { "S": "noun" },
+						"word": { "S": "book" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "The inner or second layer of the bark of some trees, which is typically fibrous and contains phloem tissue"
+						},
+						"example": { "S": "The cork oak's liber is harvested to make cork products." },
+						"type": { "S": "noun" },
+						"word": { "S": "liber" }
+					}
+				}
+			]
+		},
+		"word": { "S": "libro" }
+	},
+	{
+		"ascii": { "S": "ksiazka" },
+		"asciiPrefix": { "S": "ksi" },
+		"frequency": { "N": "4.5" },
+		"lang": { "S": "pl" },
+		"prefix": { "S": "ksi" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I bought a new book to read on my vacation." },
+						"type": { "S": "noun" },
+						"word": { "S": "book" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "A book" },
+						"example": { "S": "I have borrowed a livre from the library." },
+						"type": { "S": "noun" },
+						"word": { "S": "livre" }
+					}
+				}
+			]
+		},
+		"word": { "S": "książka" }
+	},
+	{
+		"ascii": { "S": "ksiazki" },
+		"asciiPrefix": { "S": "ksi" },
+		"frequency": { "N": "4.79" },
+		"lang": { "S": "pl" },
+		"prefix": { "S": "ksi" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I love reading books in my free time." },
+						"type": { "S": "noun" },
+						"word": { "S": "books" }
+					}
+				}
+			]
+		},
+		"word": { "S": "książki" }
+	},
+	{
+		"ascii": { "S": "livro" },
+		"asciiPrefix": { "S": "liv" },
+		"frequency": { "N": "5.21" },
+		"lang": { "S": "pt" },
+		"prefix": { "S": "liv" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I bought a new book to read on my vacation." },
+						"type": { "S": "noun" },
+						"word": { "S": "book" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "A book or document, especially one of a religious or philosophical nature"
+						},
+						"example": { "S": "The library contains many ancient libers." },
+						"type": { "S": "noun" },
+						"word": { "S": "liber" }
+					}
+				}
+			]
+		},
+		"word": { "S": "livro" }
+	},
+	{
+		"ascii": { "S": "gun" },
+		"asciiPrefix": { "S": "gun" },
+		"frequency": { "N": "6" },
+		"lang": { "S": "tr" },
+		"prefix": { "S": "gün" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": { "S": "A period of time lasting approximately 24 hours" },
+						"example": { "S": "I usually work eight hours a day." },
+						"type": { "S": "noun" },
+						"word": { "S": "day" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "The time between sunrise and sunset during which there is daylight"
+						},
+						"example": { "S": "The longest day of the year is the summer solstice." },
+						"type": { "S": "noun" },
+						"word": { "S": "day" }
+					}
+				}
+			]
+		},
+		"word": { "S": "gün" }
+	},
+	{
+		"ascii": { "S": "gunaydin" },
+		"asciiPrefix": { "S": "gun" },
+		"frequency": { "N": "5.27" },
+		"lang": { "S": "tr" },
+		"prefix": { "S": "gün" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A greeting or salutation used when meeting or departing from someone during the daytime"
+						},
+						"example": { "S": "They walked past each other without even saying bonjour." },
+						"type": { "S": "interjection" },
+						"word": { "S": "bonjour" }
+					}
+				},
+				{
+					"M": {
+						"description": {
+							"S": "A formal greeting used in French to address someone during the daytime"
+						},
+						"example": { "S": "She exchanged polite bonjours with the other guests in the room." },
+						"type": { "S": "noun" },
+						"word": { "S": "bonjour" }
+					}
+				}
+			]
+		},
+		"word": { "S": "günaydın" }
+	},
+	{
+		"ascii": { "S": "kitap" },
+		"asciiPrefix": { "S": "kit" },
+		"frequency": { "N": "4.99" },
+		"lang": { "S": "tr" },
+		"prefix": { "S": "kit" },
+		"translations": {
+			"L": [
+				{
+					"M": {
+						"description": {
+							"S": "A written or printed work consisting of pages glued or sewn together along one side and bound in covers"
+						},
+						"example": { "S": "I bought a new book to read on my vacation." },
+						"type": { "S": "noun" },
+						"word": { "S": "book" }
+					}
+				},
+				{
+					"M": {
+						"description": { "S": "A book or volume containing several smaller works" },
+						"example": { "S": "She owns a beautiful donec of Shakespeare's sonnets." },
+						"type": { "S": "noun" },
+						"word": { "S": "donec" }
+					}
+				}
+			]
+		},
+		"word": { "S": "kitap" }
+	}
+]

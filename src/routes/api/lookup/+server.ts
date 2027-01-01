@@ -2,7 +2,7 @@ import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { GetCommand } from '@aws-sdk/lib-dynamodb';
 import { dynamoDbClient, WORDBOOK_TABLE_NAME } from '$lib/server/db/dynamodb';
-import { capitalize } from '$lib/utils/text';
+import { spellingsToTry } from '$lib/utils/text';
 import type {
 	LookupRequest,
 	LookupResponse,
@@ -44,10 +44,7 @@ function isValidRequest(data: unknown): data is LookupRequest {
  * Transform English word meanings to Translation array
  * Ports logic from Python words.py:transform_meanings
  */
-function transformMeanings(
-	meanings: EnglishWordItem['meanings'],
-	toLang: Language
-): Translation[] {
+function transformMeanings(meanings: EnglishWordItem['meanings'], toLang: Language): Translation[] {
 	const translations: Translation[] = [];
 
 	for (const meaning of meanings) {
@@ -72,9 +69,7 @@ function transformMeanings(
  * Transform non-English word translations to Translation array
  * Ports logic from Python words.py:transform_translations
  */
-function transformTranslations(
-	translations: NonEnglishWordItem['translations']
-): Translation[] {
+function transformTranslations(translations: NonEnglishWordItem['translations']): Translation[] {
 	return translations.map((trans) => ({
 		translation: trans.word,
 		type: trans.type,
@@ -111,16 +106,12 @@ function transformWord(
 
 /**
  * Find a word regardless of the casing it was typed in
- * Keys are case-sensitive and keep original casing (German nouns, proper names),
- * so try the word as given, then lowercase, then capitalized.
  */
 async function findWord(
 	word: string,
 	lang: string
 ): Promise<EnglishWordItem | NonEnglishWordItem | null> {
-	const lower = word.toLowerCase();
-
-	for (const candidate of new Set([word, lower, capitalize(lower)])) {
+	for (const candidate of spellingsToTry(word)) {
 		const { Item } = await dynamoDbClient.send(
 			new GetCommand({ TableName: WORDBOOK_TABLE_NAME, Key: { word: candidate, lang } })
 		);

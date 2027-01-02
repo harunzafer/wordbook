@@ -45,13 +45,10 @@ interface WiktionaryEntry {
 const CORRECTIONS: Record<string, string> = {
 	vardı: 'var',
 	varsa: 'var',
-	zamanla: 'zaman',
 	zamanlardı: 'zaman',
 	gözle: 'göz',
 	altına: 'alt',
 	iple: 'ip',
-	yarınki: 'yarın',
-	yazın: 'yaz',
 	yolla: 'yol',
 	sana: 'sen',
 	oldu: 'olmak',
@@ -61,6 +58,26 @@ const CORRECTIONS: Record<string, string> = {
 	sağlar: 'sağlamak',
 	başlar: 'başlamak',
 	tamamlar: 'tamamlamak',
+	arta: 'artmak',
+	arttır: 'artmak',
+	kafesi: 'kafes',
+	içerim: 'içmek',
+	duyun: 'duymak',
+	ısın: 'ısınmak',
+	dolmuştur: 'dolmak',
+	kurun: 'kurmak',
+	kurda: 'kurt',
+	inler: 'inlemek',
+	neyden: 'ne',
+	aldan: 'aldanmak',
+	etmenin: 'etmek',
+	deyin: 'demek',
+	uğrunda: 'uğruna',
+	kurunun: 'kuru',
+	kafesine: 'kafes',
+	kafesinin: 'kafes',
+	kafesinde: 'kafes',
+	kafesinden: 'kafes',
 	kapa: 'kapamak'
 };
 
@@ -69,8 +86,15 @@ const NOT_FORMS = new Set(
 	(
 		'ise kaç oysa öte ey aman ardında art ulu es it tanı hadise tutsak çeki azı azar türkü yaman ' +
 		'kuma karış ekin sersem ser etraf desene ney beli bala mala gözleme la rahibe dolmuş kalım harekât ' +
-		'onlar bunlar şunlar keyfi gama arda tebrikler tahmini doğuştan bilerek tersine parka finale paslanmaz kaymaz'
+		'onlar bunlar şunlar keyfi gama arda tebrikler tahmini doğuştan bilerek tersine parka finale paslanmaz kaymaz uğra'
 	).split(' ')
+);
+
+/** Short or rare words that look like the base of common forms: "etmenin" is not from "etmen" */
+const NEVER_BASES = new Set(
+	'etmen dek ney azı açacak çekecek er ak rast azar bitmez harbi değin diye ant ar us do olur al bak'.split(
+		' '
+	)
 );
 
 /** Save only what is used here: the full download is 460 MB */
@@ -165,6 +189,8 @@ const wiktionary = await readPairs(WIKTIONARY, (form) => formSet.has(form));
 // All of it: a stem can have a stem itself
 const resha = await readPairs(RESHA, () => true);
 
+const canBeBase = (word: string) => entries.has(word) && !NEVER_BASES.has(word);
+
 /** "gel" -> "gelmek", "al" -> "almak" */
 function infinitive(stem: string): string {
 	const lastVowel = stem.match(/[aıoueiöü](?=[^aıoueiöü]*$)/)?.[0] ?? 'e';
@@ -194,7 +220,7 @@ function entriesOfStem(form: string, stem: string): string[] {
 	}
 
 	const last = stem.at(-1) ?? '';
-	const noun = [stem, stem.slice(0, -1) + (SOFTENED[last] ?? last)].filter((w) => entries.has(w));
+	const noun = [stem, stem.slice(0, -1) + (SOFTENED[last] ?? last)].filter(canBeBase);
 	const verb = [infinitive(stem)].filter((w) => entries.has(w));
 	if (VERB_ONLY_ENDING.test(ending)) return verb;
 	return VERB_ENDING.test(ending) ? [...verb, ...noun] : [...noun, ...verb];
@@ -207,7 +233,7 @@ function findInResha(form: string, depth = 0): string | undefined {
 }
 
 function findInWiktionary(form: string): string | undefined {
-	const bases = (wiktionary.get(form) ?? []).filter((base) => base !== form && entries.has(base));
+	const bases = (wiktionary.get(form) ?? []).filter((base) => base !== form && canBeBase(base));
 	if (bases.length < 2) return bases[0];
 
 	// With several possibilities, use the one Resha's language model chose, or the most common
